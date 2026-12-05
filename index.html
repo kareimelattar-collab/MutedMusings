@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<script src="config.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Muted Musing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light;--ink:#2a2a44;--soft:#4f506b;--line:#d9cde3;--card:#ffffffd9;--card2:#ffffff8c;--acc:#c2553d;--acc2:#3d5f9a;--gold:#a8741c;--sky:linear-gradient(165deg,#fde2cf 0%,#e6d3f1 50%,#c9e0f4 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;min-height:100vh;background:var(--sky) fixed;color:var(--ink);font:17px/1.55 'Alegreya Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.12;text-wrap:balance;margin:0 0 .35em}
+h1{font-size:clamp(28px,6vw,40px)}h2{font-size:21px}h3{font-size:17px}
+a{color:var(--acc2)}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px max(3vw,12px);background:#ffffff80;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffffaa}
+.brand{font:700 18px Cinzel,serif;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.pcs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.hsShared{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.hsShared .qbeat{margin:0}
+@media(max-width:480px){.pc{width:32px!important;height:32px!important;font-size:13px!important}.pcs{gap:4px}}
+.pc.me{border-color:var(--acc);box-shadow:0 0 0 3px #c2553d33}
+.pc{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 15px Cinzel,serif;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line)}
+.pc[aria-current]{border-color:var(--acc);box-shadow:0 0 0 3px #c2553d33}
+.dmnote{font-size:13px;color:var(--soft);text-align:center;padding:6px 12px}
+.shell{display:flex;max-width:1100px;margin:0 auto}
+.rail{display:none}
+main{flex:1;max-width:820px;margin:0 auto;padding:16px max(3vw,14px) 110px;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#ffffffe6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--soft);font-size:12px;font-weight:700}
+.tabs a[aria-current]{color:var(--acc)}
+.tabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7}
+@media(min-width:960px){.tabs{position:sticky;top:70px;align-self:flex-start;display:flex;flex-direction:column;width:110px;margin:16px 0 0 12px;border:1px solid var(--line);border-radius:16px;padding:6px;background:#ffffffb3}.tabs a{min-height:64px;border-radius:12px}.tabs a[aria-current]{background:#fff}main{padding-bottom:60px}}
+</style>
+<header class="top">
+  <a class="brand" href="#hero-esme">The Muted Musing</a>
+  <nav class="pcs" id="pcs" aria-label="Characters"></nav>
+</header>
+
+<div class="shell">
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <a href="#hero-esme" data-t="hero"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="4"/><path d="M3 18c1-4 4-6 7-6s6 2 7 6"/></svg>Hero</a>
+  <a href="#lore" data-t="lore"><svg viewBox="0 0 20 20"><path d="M3 4h6v13H3zM11 4h6v13h-6z"/></svg>Lore</a>
+  <a href="#bonds-esme" data-t="bonds"><svg viewBox="0 0 20 20"><circle cx="10" cy="4" r="2.2"/><circle cx="4" cy="16" r="2.2"/><circle cx="16" cy="16" r="2.2"/><path d="M10 6v4M4 14v-4h12v4"/></svg>Bonds</a>
+  <a href="#plots" data-t="plots"><svg viewBox="0 0 20 20"><path d="M3 10h14"/><circle cx="5" cy="10" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="15" cy="10" r="2"/></svg>Plots</a>
+  <a href="#quests" data-t="quests"><svg viewBox="0 0 20 20"><path d="M5 2h10v16l-5-3-5 3z"/></svg>Quests</a>
+  <a href="#map" data-t="map"><svg viewBox="0 0 20 20"><path d="M2 5l5-2 6 2 5-2v12l-5 2-6-2-5 2zM7 3v12M13 5v12"/></svg>Map</a>
+</nav>
+
+<style>
+.card{background:var(--card);border:1px solid #ffffffcc;border-radius:16px;padding:14px 16px;box-shadow:0 6px 20px #2a2a4412}
+.sec{margin:22px 0}.muted{color:var(--soft)}.small{font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid #ffffffcc;border-radius:14px;padding:12px 14px}
+.tile:hover{border-color:var(--acc2)}.tile b{display:block;font-size:16px}.tile span{font-size:14px;color:var(--soft)}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true],.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.st{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;background:#ffffffb3;color:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.st.Played,.st.live{background:#3d5f9a;color:#fff;border-color:#3d5f9a}.st.Lore{background:#6b5aa6;color:#fff;border-color:#6b5aa6}.st.DM{background:var(--acc);color:#fff;border-color:var(--acc)}.st.Reported{background:var(--gold);color:#fff;border-color:var(--gold)}.st.done{background:#4f7a5a;color:#fff;border-color:#4f7a5a}
+.search{width:100%;min-height:48px;font-size:17px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:#fff}
+.prose{max-width:68ch}.prose p{margin:.5em 0}.prose table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0;display:block;overflow-x:auto}
+.prose td,.prose th{border-top:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.prose .tag{font-size:12px;font-weight:800;background:#ffffffb3;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin-right:4px}
+.prose a:not([data-ok]){color:inherit;text-decoration:none;cursor:text}
+.diagram{background:var(--card2);border-radius:12px;padding:10px 12px;margin:10px 0}.diagram .cap{font-weight:800;margin:0 0 6px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:6px 0}.chain li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:14px}.chain li+li::before{content:"\2192  ";color:var(--soft)}
+details.page{background:var(--card);border:1px solid #ffffffcc;border-radius:14px;margin:8px 0;overflow:hidden}
+details.page>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:52px}
+details.page>summary::-webkit-details-marker{display:none}
+details.page>summary b{font:600 16px Cinzel,serif}
+details.page>summary::after{content:"Read";font-size:13px;font-weight:800;color:var(--acc2);flex:none}
+details.page[open]>summary::after{content:"Close"}
+details.page>div{padding:0 16px 14px}
+.ruling{border-radius:12px;background:#fff6f2;border:1px solid #f0c9bd;padding:10px 14px;margin:8px 0}
+.list{list-style:none;padding:0;margin:0}.list li{padding:10px 0;border-top:1px solid #ffffffaa}
+.list .n{display:block;font-size:14px;color:var(--soft)}
+.crumbs{font-size:14px;color:var(--soft);margin-bottom:6px}.crumbs a{text-decoration:none}
+.hero{display:flex;gap:16px;align-items:center}
+.portrait{width:92px;height:92px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--gold);box-shadow:0 0 0 5px #ffffff80;font:700 36px Cinzel,serif;color:var(--acc2)}
+.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+</style>
+<style>
+
+.cgrid h2{font-size:18px;margin:18px 0 8px}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}
+.ctile{position:relative;display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid #ffffffcc;border-radius:14px;padding:9px 12px}
+.ctile[hidden],.cgsec[hidden]{display:none}
+.ctile:has(.new){padding-right:50px}
+.ctile:hover{border-color:var(--acc2)}.ctile b{display:block;font-size:15px;line-height:1.2}.ctile .ct>span:not(.pips){display:block;font-size:13px;color:var(--soft)}
+.ci{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--gold);font:700 17px Cinzel,serif;color:var(--acc2)}.ci.big{width:58px;height:58px;font-size:26px}
+.mbar{display:block;width:90px;height:5px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}.mbar i{display:block;height:100%;background:var(--acc2)}
+.new{position:absolute;top:6px;right:8px;font:800 11px 'Alegreya Sans',sans-serif;font-style:normal;color:#fff;background:var(--acc);border-radius:6px;padding:1px 6px}
+h3 .new{position:static;margin-left:6px;vertical-align:2px}
+.lbar{height:7px;border-radius:4px;background:var(--line);margin:12px 0 4px;overflow:hidden}.lbar i{display:block;height:100%;background:var(--acc2)}
+.tiers{list-style:none;padding:0;margin:12px 0}.tiers li{display:flex;gap:14px;align-items:flex-start;margin:0 0 10px}
+.tiers .rn{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font:700 13px Cinzel,serif}
+.tiers h3{margin:5px 0 4px}.tiers p{margin:0;max-width:68ch}
+.tiers .lockt{opacity:.6;border-style:dashed}.tiers .lockt .rn{background:var(--line);color:var(--soft)}
+a.lk{color:var(--acc2);text-decoration:none;border-bottom:1px dotted var(--acc2)}
+.ctrail{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ctrail .chip{min-height:32px;padding:2px 12px}
+.dmzone{border-top:2px dashed var(--acc);padding-top:8px}.dmzone h2{color:var(--acc)}
+</style>
+<style>
+
+.plotwrap{position:relative;padding:0;overflow:hidden;display:flex}
+.plab{flex:none;width:200px;border-right:1px solid var(--line);background:#ffffffd9;z-index:2}
+.plab button{display:flex;align-items:center;gap:7px;width:100%;border:0;background:none;text-align:left;font:800 13px 'Alegreya Sans',sans-serif;color:var(--ink);padding:0 10px;cursor:pointer;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plab button span{overflow:hidden;text-overflow:ellipsis}
+.plab button i{flex:none;width:12px;height:12px;border-radius:50%}
+.pscroll{overflow:hidden;flex:1}.plotwrap.vert .plab{display:none}
+#psvg{display:block}#psvg .pact{font:700 13px Cinzel,serif;fill:var(--soft)}#psvg .pbt{font:700 11.5px 'Alegreya Sans',sans-serif;fill:var(--ink);cursor:pointer}#psvg .pbt.on{fill:var(--acc)}
+body.plotsview main{max-width:none}
+.plpick{margin:0 0 10px}.plpick summary{cursor:pointer;font-weight:800;color:var(--acc2);min-height:36px;display:flex;align-items:center}
+#psvg [data-b]:focus-visible circle{stroke:var(--acc);stroke-width:5}
+@media(max-width:600px){.plab{width:104px}.plab button{font-size:12px;padding:0 6px}}
+</style>
+<style>
+
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;align-items:start}
+.pp h3{margin:0 0 2px}.pp>p{margin:0 0 8px}
+.pbox svg .ph{font:700 11px 'Alegreya Sans',sans-serif;letter-spacing:.08em;fill:var(--acc2)}.pbox svg .pbl{font:700 12.5px 'Alegreya Sans',sans-serif;fill:var(--ink)}.pbox svg .pact,.pp .pact{font:700 12px Cinzel,serif;fill:var(--soft)}
+.pbox [data-b]:hover .pbl{fill:var(--acc)}
+.pkey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;font-weight:800;margin:0 0 4px}.pkey i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.agrid{display:grid;row-gap:2px;font-size:12px}
+.agrid .ah{font:700 10.5px Cinzel,serif;color:var(--soft);text-align:center;align-self:end;padding-bottom:4px;line-height:1.1}
+.agrid .an{display:flex;align-items:center;gap:6px;font-weight:800;line-height:1.1;min-height:34px;padding-right:4px}.agrid .an i{flex:none;width:10px;height:10px;border-radius:50%}
+.agrid .ac{position:relative;display:grid;place-items:center;min-height:34px}
+.agrid .ar{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px}.agrid .ar.tail{background:none;border-top:3px dotted;height:0;margin-top:-1px}
+.agrid button{position:relative;width:var(--s);height:var(--s);border-radius:50%;border:3px solid var(--c);background:#fff;font:800 11px 'Alegreya Sans',sans-serif;color:var(--ink);cursor:pointer;padding:0}
+.tcard{border-left:5px solid var(--c);background:#ffffffb3;border-radius:0 12px 12px 0;margin:0 0 6px;padding:8px 12px}
+.tcard summary{list-style:none;cursor:pointer;display:grid;gap:2px}.tcard summary::-webkit-details-marker{display:none}
+.tcard .mini{display:flex;gap:3px;margin-top:3px}.tcard .mini i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.tlist{margin:8px 0 0;padding-left:20px}.tlist li{cursor:pointer;padding:3px 0}.tlist li:hover b{color:var(--acc)}
+.pdet{position:sticky;bottom:70px;margin-top:12px;max-height:40vh;overflow:auto;box-shadow:0 -6px 24px #2a2a4426;background:#fff}
+@media(min-width:960px){.pdet{bottom:12px}}
+</style>
+<style>
+
+[hidden]{display:none!important}
+#psvg .qm{font:800 11px 'Alegreya Sans',sans-serif;fill:#fff;pointer-events:none}
+.qlist{list-style:none;margin:0;padding:0}.qlist li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);cursor:pointer}
+.qlist .qi{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;background:#c2553d}.qlist li.done .qi{background:#4f7a5a}.qlist li.done b{color:var(--soft)}
+.pmapimg{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px #2a2a4426}.pmapimg img{display:block;width:100%}.pmapimg svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mpin{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff;background:#ffffffe8;border-radius:12px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;box-shadow:0 3px 10px #0004;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.mpin b{font-weight:800}.mpin span{font-size:11px;color:var(--soft)}.mpin em{font-style:normal;font-weight:800;color:#fff;background:var(--acc2);border-radius:999px;padding:0 7px;margin-top:2px;font-size:12px}
+.mpin.off{border-style:dashed;border-color:var(--acc2)}.mpin.dim{opacity:.55}.mpin.cur{border-color:var(--acc);box-shadow:0 0 0 4px #c2553d55,0 3px 10px #0004;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #c2553d22,0 3px 10px #0004}}
+.pslide{display:flex;gap:10px;align-items:center;margin-top:10px}.pslide input{flex:1}
+</style>
+<style>.ppop{position:absolute;z-index:80;width:min(360px,calc(100vw - 24px));max-height:min(70vh,520px);overflow:auto;background:#fff;border-radius:14px;box-shadow:0 14px 40px #2a2a4448;padding:14px 16px 12px;border:1px solid #2a2a441c}
+.ppx{position:sticky;top:0;float:right;margin:-4px -6px 0 8px;width:30px;height:30px;border-radius:50%;border:0;background:#2a2a4412;font-size:20px;line-height:1;cursor:pointer}
+.ppnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #2a2a4418}.ppnav .chip[disabled]{opacity:.35;cursor:default}
+.ppch{margin:10px 0 4px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.ppm{border-top:1px solid #2a2a4414;padding:6px 0}.ppm summary{cursor:pointer;font-weight:700}.ppm p{margin:6px 0 2px}
+@media(max-width:639px){.ppop{position:fixed;left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-height:60vh;border-radius:18px 18px 0 0}}
+.pmapimg svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mleg-c{fill:none;stroke:#fff;stroke-width:1.05;stroke-linecap:round;opacity:.9}.mleg{fill:none;stroke:#1d2440;stroke-width:.5;stroke-linecap:round}.mleg.now{stroke:#fff;stroke-dasharray:1.6 1}.mpin{white-space:nowrap}.mpin.r{transform:translate(-92%,-50%)}#pmap .pmapwrap{position:relative;max-width:min(100%,calc((100vh - 150px)*1.5));margin:0 auto}
+.mleg.now+*{}.mctl{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:#ffffffee;border-radius:999px;padding:5px 6px;box-shadow:0 4px 14px #0004;max-width:calc(100% - 20px)}
+.mctl>button{border:0;background:#2a2a4412;border-radius:999px;min-width:36px;height:36px;font:inherit;font-size:20px;cursor:pointer}.mctl>button[disabled]{opacity:.3;cursor:default}
+.mctl span{display:flex;flex-direction:column;align-items:center;min-width:120px;padding:0 6px;line-height:1.15}.mctl small{font-size:11px;color:var(--soft)}.mctl b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.mctl .mplay{font-size:13px;font-weight:700;padding:0 12px;background:#1d2440;color:#fff}
+@media(max-width:639px){.mctl{position:static;transform:none;margin:10px auto 0;width:max-content}.mpin{font-size:10.5px;padding:2px 7px;border-width:1.5px}.mpin em{font-size:10px;padding:0 5px}.mpin span{display:none}}
+</style>
+<style>.qj h4{margin:12px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}.qj h4:first-child{margin-top:4px}
+.qj ul{list-style:none;margin:0;padding:0}.qj li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px}.qj li.on{background:#2a2a440f;font-weight:700}
+.qdot{width:10px;height:10px;border-radius:50%;flex:none}.qnew{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--acc);border-radius:999px;padding:0 7px;margin-left:auto}
+.qplace{margin:8px 0 2px 8px;font-weight:800;font-size:13px}.qdone summary{cursor:pointer;margin-top:12px;font-weight:800;color:var(--soft)}.qj li.dn{color:var(--soft)}
+.qd h4{margin:12px 0 6px}.qobj{list-style:none;margin:0;padding:0}.qobj li{padding:5px 0 5px 28px;position:relative}.qobj li:before{content:'';position:absolute;left:4px;top:8px;width:14px;height:14px;border:2px solid #2a2a4466;border-radius:4px}
+.qobj li.dn{color:var(--soft);text-decoration:line-through;text-decoration-color:#2a2a4440}.qobj li.dn:before{background:#4f7a5a;border-color:#4f7a5a}.qobj li.dn:after{content:'✓';position:absolute;left:7px;top:4px;color:#fff;font-size:12px;font-weight:800}
+.qbeat{display:inline-block;margin-left:6px;font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--acc2)}.qobj li.dn .qbeat{text-decoration:none}
+.qlog{margin:0;padding-left:20px}.qlog li{margin:0 0 8px}.qlog b{display:block;font-size:12px;color:var(--soft)}
+.qstage{display:flex;align-items:center;gap:10px;margin:4px 0 10px;font-weight:800}.qstage .mbar{margin:0}
+.qd .tier{border-left:3px solid var(--acc2);padding:2px 0 2px 12px;margin:0 0 10px}.qd .tier p{margin:0}.qd .tier.locked{border-color:var(--line);color:var(--soft)}
+.qlinks{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.qlinks p{margin:6px 0 4px}
+</style>
+<style>.jgrid{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:14px;align-items:start}.jlist{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto}
+@media(max-width:899px){.jgrid{grid-template-columns:1fr}.jlist{position:static;max-height:none}}
+.jrow{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;border-radius:8px;cursor:pointer}.jrow:hover{background:#2a2a440a}.jrow.on{background:#2a2a4414;font-weight:700}.jrow:focus-visible{outline:2px solid var(--acc2)}
+button.qbeat{background:#fff;font:inherit;font-size:12px;cursor:pointer}.jlb{all:unset;cursor:pointer;font-size:12px;color:var(--soft);font-weight:800}.jlb:hover{color:var(--acc2)}
+.qd button.chip{font:inherit;cursor:pointer}.jchk{font-size:11px;font-weight:800;color:#a8741c;border:1px dashed #a8741c;border-radius:6px;padding:0 5px}
+.jms{list-style:none;margin:0;padding:0;display:grid;gap:10px}.jm.flash{box-shadow:0 0 0 3px var(--acc2)}.qdone .jms{margin-top:10px}
+</style>
+<style>.jlist li{display:block;padding:0}.jsub{list-style:none;margin:0 0 2px 14px;padding:0;border-left:2px solid var(--line)}.jrow.sub{font-size:.95em;padding:4px 8px}
+.jlead{display:block;font-size:13px;color:var(--soft);font-style:italic;margin-top:2px}.jlead:before{content:'Lead · ';font-style:normal;font-weight:700}
+.jlast{margin:0 0 6px;padding:6px 10px;background:#3d5f9a14;border-radius:8px;font-size:14px}
+.jros{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#ffffff80}.jpips{display:flex;gap:5px;margin-bottom:10px}.jpips i{flex:1;height:8px;border-radius:4px;background:var(--line)}.jpips i.on{background:var(--acc2)}
+.jcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.jcard{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid var(--line);cursor:pointer}.jcard:hover{border-color:var(--acc2)}.jcard.unk{cursor:default;background:#2a2a440a;border-style:dashed;align-items:flex-start}.jcard.unk b{font-size:18px;color:var(--soft)}
+</style>
+<style>.hsA{display:grid;grid-template-columns:minmax(220px,38%) 1fr;gap:20px;align-items:start}.hsP img{width:100%;border-radius:14px;display:block;background:#f3ead7}
+@media(max-width:760px){.hsA,.hsBgrid{grid-template-columns:1fr!important}}
+.hsR h4,.hsBgrid h4{margin:14px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.hsRole{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:#c2553d14;border-left:4px solid var(--acc)}
+.hbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}.hb{display:flex;flex-direction:column;padding:6px 9px;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;color:inherit;font-size:13px}.hb span{color:var(--soft);font-size:12px;line-height:1.3}
+.hsBan{position:relative;border-radius:16px;overflow:hidden;background:#f3ead7}.hsBan img{display:block;width:100%;max-height:340px;object-fit:contain}.hsBanT{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(transparent,#1d2440e6);color:#fff}
+.hsBgrid{display:grid;grid-template-columns:1fr 300px;gap:18px;margin-top:6px}.hsBox{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:14px;background:#ffffff90}
+.hsTl{list-style:none;margin:0;padding:0 0 0 14px;border-left:3px solid var(--acc)}.hsCh{margin:12px 0 4px -14px;padding-left:14px;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}.hsB{margin:0 0 8px}.hsB b{display:block}.hsBt{display:block;font-size:16px;color:inherit;font-weight:800}.hsB span{font-size:14px}
+</style>
+<style>.mseen{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;background:#2a2a4412;color:var(--soft);margin-right:4px}.mseen.v{background:#4f7a5a;color:#fff}
+.pin.vis i{background:#4f7a5a}.mpl{list-style:none;margin:0;padding:0}.mpl li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line)}.mpl li:first-child{border-top:0}.mpl li span{grid-column:1;color:var(--soft);font-size:14px}.mpl li .qbeat{grid-column:2;grid-row:1/3;align-self:center}
+</style>
+<style>.mrw{position:relative}.mrum{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;border:2px solid #a8741c;background:#fff8e8f2;border-radius:999px;padding:3px 10px 3px 3px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px #0004;white-space:nowrap}
+.mrum.r{transform:translate(-94%,-50%)}.mrum.l{transform:translate(-10%,-50%)}.mknown{border-color:#4f7a5a;background:#f0f7f1f2}.mknown i{background:#4f7a5a!important}
+.mrum i,.mleg i.r,.mrq{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#a8741c;color:#fff;font-style:normal;font-weight:800;font-size:13px}
+.mleg{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 2px 0;font-size:13px;color:var(--soft)}.mleg span{display:flex;align-items:center;gap:6px}.mleg i.k{width:14px;height:14px;border-radius:50%;background:#4f7a5a;display:inline-block}
+.mhid{margin-left:auto;font-weight:800;color:var(--ink);background:#2a2a4412;border-radius:999px;padding:3px 10px}
+@media(max-width:639px){.mrum{font-size:0;padding:2px;gap:0}.mrum i{width:22px;height:22px;font-size:14px}}
+</style>
+<main id="app"><p class="muted" id="loading">Opening the journal…</p></main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n+/g,'<br>');
+let W,Q,TL,RG,TT;const plain={};
+const PCS=[['esme','Esme'],['kaelen','Kaelen'],['fern','Fern'],['sunshine','Sunshine'],['brutus','Brutus']];
+const PCN=Object.fromEntries(PCS);
+let curPC='esme';try{curPC=localStorage.getItem('mm-pc')||'esme'}catch(e){}
+const ent=id=>W.entities[id];
+const eName=id=>ent(id)?.name||id;
+const eLink=id=>ent(id)?`<a class="chip" href="#e-${id}">${esc(eName(id))}</a>`:'';
+const secKey=ref=>W.anchors[ref];
+const secHash=k=>{const [d,s]=k.split('#');return `#s-${d}--${s}`};
+const stc=s=>/^Played/.test(s)?'Played':/^Lore/.test(s)?'Lore':/^DM/.test(s)?'DM':/^Report/.test(s)?'Reported':/Complet|done|Answered/i.test(s)?'done':'';
+const rels=id=>W.relationships.filter(r=>r.subject===id||r.target===id);
+const rulingsFor=id=>W.rulings.filter(r=>r.entities.includes(id)).sort((a,b)=>(b.source==='3 Dec')-(a.source==='3 Dec'));
+function rulingHTML(r){return `<div class="ruling"><div class="row"><span class="st DM">${esc(r.source==='3 Dec'?r.id+' · your ruling, 3 Dec':'Ruling')}</span><b>${esc(r.title)}</b></div><div style="margin-top:4px">${esc(r.current)}</div></div>`}
+function wire(root){root.querySelectorAll('.prose a[data-ref]').forEach(a=>{const k=secKey(a.dataset.ref);if(k){a.dataset.ok=1;a.href=secHash(k)}})}
+function page(k,openIt,from){const s=W.sections[k];if(!s)return'';const d=W.documents[s.doc];
+  return `<details class="page"${openIt?' open':''}><summary><span><b>${esc(s.title)}</b>${from?`<span class="small muted" style="display:block">${esc(d.title)}</span>`:''}</span></summary><div class="prose">${s.html}<p><a href="${secHash(k)}" class="small">Open as its own page</a></p></div></details>`}
+function relLine(r,id){return `<li><span class="st ${stc(r.status)}">${esc(r.status)}</span> <a href="#e-${r.subject}">${esc(eName(r.subject))}</a> ${esc(r.verb.replace('{target}','').trim())} <a href="#e-${r.target}">${esc(eName(r.target))}</a>${r.note?`<span class="n">${esc(r.note)}</span>`:''}</li>`}
+const qStatusClass=s=>/Complet|done|Answered|Rescued/i.test(s)?'done':/Dormant|hold|Superseded|Older|Earlier|Prep/i.test(s)?'':'live';
+function questsFor(pc){const n=PCN[pc];return Object.values(Q.quests).filter(q=>q.family===n||(q.pcs&&(new RegExp('\\b'+n+'\\b').test(q.pcs)||/^All/.test(q.pcs))))}
+</script>
+
+<script>
+
+function viewHero(pc){if(!PCN[pc])pc='esme';curPC=pc;try{localStorage.setItem('mm-pc',pc)}catch(e){}
+  const e=ent(pc),d=W.documents[pc];const ks=d.sections.map(s=>pc+'#'+s);
+  const find=re=>ks.find(k=>re.test(W.sections[k].title));
+  const idK=find(/^Identity/),nowK=find(/playable state|Last played|wedding arc/i),linkK=find(/connections|links to the party|Party links|Party connections/i);
+  const qs=questsFor(pc).filter(q=>q.family===PCN[pc]||!/^All/.test(q.pcs));const own=qs.filter(q=>qStatusClass(q.status)==='live');
+  const rs=rels(pc),ru=rulingsFor(pc),oq=W.questions.filter(q=>q.entities.includes(pc));
+  const tl=TL.find(t=>t.id===pc);
+  return `<div class="row" style="justify-content:flex-end;margin-bottom:10px">${viewSeg()}</div><section class="card"><div class="hero"><div class="portrait">${esc(PCN[pc][0])}</div><div><div class="small muted">Player character</div><h1 style="margin:0">${esc(e?.name||PCN[pc])}</h1>${e?.aliases&&e.aliases!==e.name&&e.aliases!==PCN[pc]?`<div class="small muted">Also: ${esc(e.aliases)}</div>`:''}</div></div>
+   ${d.lede?`<p class="prose" style="margin:12px 0 0">${esc(d.lede)}</p>`:''}</section>
+  ${nowK?`<div class="sec"><h2>Where things stand</h2>${page(nowK,true)}</div>`:''}
+  ${ru.length?`<div class="sec"><h2>Rulings about ${esc(PCN[pc])}</h2><p class="small muted">These win over older wording anywhere below.</p>${ru.map(rulingHTML).join('')}</div>`:''}
+  <div class="sec"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Active quests</h2><a class="small" href="#journal-${pc}">Open in the journal ›</a></div>
+   <div class="grid" style="margin-top:10px">${own.slice(0,8).map(q=>`<a class="tile" href="#q-${q.id}"><span class="st live">${esc(q.status)}</span><b style="margin-top:4px">${esc(q.title)}</b><span>${esc(q.family)}</span></a>`).join('')||'<p class="muted">No active quests recorded.</p>'}</div></div>
+  <div class="sec"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Bonds</h2><a class="small" href="#bonds-${pc}">Open the web ›</a></div>
+   <div class="chips" style="margin-top:10px">${[...new Set(rs.map(r=>r.subject===pc?r.target:r.subject))].map(eLink).join('')}</div></div>
+  ${tl?`<div class="sec"><a class="tile" href="#tl-${pc}"><b>${esc(PCN[pc])}’s story so far</b><span>${tl.rows.length} moments, from before play to the latest session</span></a></div>`:''}
+  ${oq.length?`<div class="sec"><h2>Open questions</h2><ul class="list">${oq.map(q=>`<li><span class="st">${esc(q.status)}</span> <b>${esc(q.question)}</b><span class="n">${esc(q.note)}</span></li>`).join('')}</ul></div>`:''}
+  <div class="sec"><h2>The full dossier</h2><p class="small muted">${ks.length} pages. Open any to read it.</p>${ks.filter(k=>k!==nowK).map(k=>page(k,false)).join('')}</div>`}
+
+
+let VIEW='party';
+function setView(v){VIEW=v;try{localStorage.setItem('mm-view',v)}catch(e){}}
+let LO=null,loreGroup='All',cTrail=[];
+const ROMAN=['I','II','III','IV','V','VI','VII','VIII'];
+const LGROUPS=['People','Gods and powers','Factions and groups','Places','Things and systems','Events'];
+function viewSeg(){return '';return `<span class="seg" aria-label="Who knows"><button type="button" data-view="party" aria-pressed="${VIEW==='party'}">Party</button><button type="button" data-view="dm" aria-pressed="${VIEW==='dm'}">DM</button></span>`}
+function wireSeg(){document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{setView(b.dataset.view);route()})}
+function loreLinker(selfId){if(!LO.rx){const terms=[];for(const e of Object.values(LO.entries)){terms.push([e.name,e.id]);const f=e.name.split(/[\s/]/)[0];if((e.group==='People'||e.group==='Gods and powers')&&f.length>3&&!/^(The|Esme’s|Gaia’s|Later|Older|Other|Mike)$/.test(f))terms.push([f,e.id])}
+   for(const [p,n] of PCS)terms.push([n,'@'+p]);
+   const seen=new Set();LO.terms=terms.filter(([t])=>!seen.has(t)&&seen.add(t)).sort((a,b)=>b[0].length-a[0].length);LO.map=Object.fromEntries(LO.terms);
+   LO.rx=new RegExp('\\b('+LO.terms.map(([t])=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?=\\b|’s)','g')}
+  return s=>{const used=new Set();return esc(s).replace(LO.rx,m=>{const id=LO.map[m];if(!id||id===selfId||used.has(id))return m;used.add(id);return `<a class="lk" href="${id[0]==='@'?'#hero-'+id.slice(1):'#e-'+id}">${m}</a>`})}}
+const STAGEW={'Glimpsed':25,'Known':50,'Well known':75,'Complete for now':100};
+function pips(e){return `<span class="mbar" aria-label="${esc(e.stage)}"><i style="width:${STAGEW[e.stage]||50}%"></i></span>`}
+function viewLore(){if(!LO)return'<p class="muted">Opening the codex…</p>';cTrail=[];const es=Object.values(LO.entries);const tiers=es.reduce((t,e)=>t+e.tiers.length,0);const fresh=es.filter(e=>e.last===LO.latest);
+  const tile=e=>`<a class="ctile" href="#e-${e.id}" data-g="${esc(e.group)}" data-n="${esc(e.name.toLowerCase())}"><span class="ci">${esc(e.name[0])}</span><span class="ct"><b>${esc(e.name)}</b><span>${esc(e.kind)}</span>${pips(e)}</span>${e.last===LO.latest?'<em class="new">New</em>':''}</a>`;
+  return `<div class="row" style="justify-content:space-between"><h1 style="margin:0">Codex</h1>${viewSeg()}</div>
+  <p class="muted" style="margin:4px 0 12px">What the party has learned. Each entry fills in as you learn more. Keep playing to unlock the rest.</p>
+  <div class="card row" style="gap:18px;padding:10px 16px"><span><b style="font:700 22px Cinzel,serif">${es.length}</b> <span class="small muted">entries</span></span><span><b style="font:700 22px Cinzel,serif">${fresh.length}</b> <span class="small muted">new since the last session</span></span></div>
+  ${fresh.length?`<div class="sec" style="margin:14px 0"><h3 style="margin:0 0 6px">New since the last session</h3><div class="chips">${fresh.map(e=>`<a class="chip" href="#e-${e.id}">${esc(e.name)}</a>`).join('')}</div></div>`:''}
+  <div class="sec" style="margin:14px 0 8px"><input class="search" id="cq" type="search" placeholder="Find an entry" aria-label="Find an entry"></div>
+  <div class="cats" id="lg" style="flex-wrap:wrap">${['All',...LGROUPS].map(g=>`<button type="button" class="cat" data-g="${g}" aria-pressed="${g===loreGroup}">${g}</button>`).join('')}</div>
+  <div class="sec"><h3 style="margin:8px 0 6px">The party</h3><div class="chips">${PCS.map(([p,n])=>`<a class="chip" href="#hero-${p}">${n}</a>`).join('')}</div></div>
+  <div class="cgrid" id="cgrid">${LGROUPS.map(g=>{const l=es.filter(e=>e.group===g).sort((a,b)=>a.name.localeCompare(b.name));return l.length?`<section class="cgsec" data-sec="${g}"><h2>${g}</h2><div class="cg">${l.map(tile).join('')}</div></section>`:''}).join('')}</div>
+  ${VIEW==='dm'?`<div class="sec"><h2>DM: dossiers</h2><p class="small muted">The compendium's full pages. Players never see these.</p><input class="search" id="q" type="search" placeholder="Search every dossier page" aria-label="Search dossiers"><div id="hits"></div><div class="grid" style="margin-top:10px">${Object.values(W.documents).map(d=>`<a class="tile" href="#d-${d.id}"><b>${esc(d.title)}</b><span>${esc(d.group)} · ${d.sections.length} pages</span></a>`).join('')}</div></div>`:''}`}
+function afterLore(){wireSeg();const apply=()=>{const q=($('#cq')?.value||'').trim().toLowerCase();document.querySelectorAll('#cgrid .ctile').forEach(t=>{t.hidden=!((loreGroup==='All'||t.dataset.g===loreGroup)&&(!q||t.dataset.n.includes(q)))});document.querySelectorAll('#cgrid .cgsec').forEach(s=>{s.hidden=![...s.querySelectorAll('.ctile')].some(t=>!t.hidden)})};
+  $('#cq')?.addEventListener('input',apply);$('#lg').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;loreGroup=b.dataset.g;document.querySelectorAll('#lg .cat').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===loreGroup));apply()};apply()}
+function viewEntity(id){if(LO&&LO.merged[id])id=LO.merged[id];const e=LO&&LO.entries[id];const w=ent(id);
+  if(PCN[id])return viewHero(id);
+  if(!e&&!w)return'<p>Not found.</p>';
+  let h='';
+  if(e){const link=loreLinker(id);const n=e.tiers.length,tot=n+(e.locked?1:0);
+   const ti=cTrail.indexOf(id);if(ti>=0)cTrail.splice(ti+1);else cTrail.push(id);
+   h+=`<nav class="crumbs ctrail" aria-label="Trail">${cTrail.length>1?`<button type="button" class="chip" onclick="history.back()">‹ Back</button>`:''}<a href="#lore">Codex</a>${cTrail.map((x,i)=>i===cTrail.length-1?` › <b>${esc(LO.entries[x].name)}</b>`:` › <a href="#e-${x}">${esc(LO.entries[x].name)}</a>`).join('')}</nav>
+   <section class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div class="row" style="gap:12px;flex-wrap:nowrap"><span class="ci big">${esc(e.name[0])}</span><div><h1 style="margin:0">${esc(e.name)}</h1><span class="muted">${esc(e.kind)}</span></div></div>${viewSeg()}</div>
+    <div class="lbar"><i style="width:${STAGEW[e.stage]||50}%"></i></div><span class="small muted"><b>${esc(e.stage)}</b>${e.locked?' · Keep playing to unlock more':''}</span>
+    <div class="chips" style="margin-top:10px">${e.node?`<a class="chip" href="#bonds-${e.node}">See their bonds</a>`:''}</div></section>
+   <ol class="tiers">${e.tiers.map((t,i)=>`<li class="card"><span class="rn">${ROMAN[i]}</span><div><h3>${esc(t.t)}${e.last===LO.latest&&t.s.includes(LO.latest)?' <em class="new">New</em>':''}</h3><p>${link(t.text)}</p></div></li>`).join('')}
+   ${e.locked?`<li class="card lockt"><span class="rn">?</span><div><h3>Locked</h3><p>Keep playing to unlock.</p></div></li>`:''}</ol>`}
+  else h+=`<div class="crumbs"><a href="#lore">Codex</a></div><section class="card"><h1>${esc(w.name)}</h1><p class="muted">The party hasn't learned about this yet.</p>${viewSeg()}</section>`;
+  if(VIEW==='dm'&&w)h+=`<div class="sec dmzone"><h2>DM: everything in the compendium</h2>${dmEntity(id)}</div>`;
+  return h}
+function dmEntity(id){const e=ent(id);const keys=[...new Set(e.refs.map(secKey).filter(Boolean))],ru=rulingsFor(id),qs=W.questions.filter(q=>q.entities.includes(id));
+  return `${ru.length?`<h3>Rulings</h3>${ru.map(rulingHTML).join('')}`:''}<h3>Dossier pages</h3>${keys.map((k,i)=>page(k,false,true)).join('')||'<p class="muted">No pages.</p>'}
+  ${qs.length?`<h3>Open questions</h3><div class="card"><ul class="list">${qs.map(q=>`<li><span class="st">${esc(q.status)}</span> <b>${esc(q.question)}</b><span class="n">${esc(q.note)}</span></li>`).join('')}</ul></div>`:''}`}
+
+function loreSearch(q){q=q.trim().toLowerCase();if(q.length<2)return'';
+  const es=Object.values(W.entities).filter(e=>(e.name+' '+(e.aliases||'')).toLowerCase().includes(q)).slice(0,24);
+  const ss=Object.keys(W.sections).filter(k=>plain[k].includes(q)).map(k=>[k,plain[k].split(q).length-1]).sort((a,b)=>b[1]-a[1]).slice(0,30);
+  const qq=Object.values(Q.quests).filter(x=>(x.title+' '+x.goal).toLowerCase().includes(q)).slice(0,10);
+  return `<div class="sec">${es.length?`<div class="chips">${es.map(e=>eLink(e.id)).join('')}</div>`:''}
+   ${qq.length?`<h3 style="margin-top:14px">Quests</h3><div class="chips">${qq.map(x=>`<a class="chip" href="#q-${x.id}">${esc(x.title)}</a>`).join('')}</div>`:''}
+   <h3 style="margin-top:14px">Pages</h3><ul class="list">${ss.map(([k,n])=>{const s=W.sections[k];const i=plain[k].indexOf(q);return `<li><a href="${secHash(k)}"><b>${esc(s.title)}</b></a> <span class="small muted">· ${esc(W.documents[s.doc].title)} · ${n} mentions</span><span class="n">…${esc(plain[k].slice(Math.max(0,i-80),i+120))}…</span></li>`}).join('')||'<li class="muted">No pages mention that.</li>'}</ul></div>`}
+function viewDoc(id){const d=W.documents[id];if(!d)return'<p>Not found.</p>';
+  return `<div class="crumbs"><a href="#lore">Lore</a> · ${esc(d.group)}</div><section class="card"><h1>${esc(d.title)}</h1>${d.lede?`<p class="prose" style="margin:0">${esc(d.lede)}</p>`:''}</section>
+  <div class="sec">${d.sections.map((s,i)=>page(id+'#'+s,i===0)).join('')}</div>`}
+function viewSection(k){const s=W.sections[k];if(!s)return'<p>Not found.</p>';const d=W.documents[s.doc];const i=d.sections.indexOf(s.id);
+  return `<div class="crumbs"><a href="#lore">Lore</a> · <a href="#d-${s.doc}">${esc(d.title)}</a></div><section class="card"><h1>${esc(s.title)}</h1><div class="prose">${s.html}</div></section>
+  <div class="chips" style="margin-top:12px">${i>0?`<a class="chip" href="#s-${s.doc}--${d.sections[i-1]}">‹ Previous page</a>`:''}${i<d.sections.length-1?`<a class="chip" href="#s-${s.doc}--${d.sections[i+1]}">Next page ›</a>`:''}</div>`}
+</script>
+
+<style>
+
+body.bondsview .dmnote{display:none}
+body.bondsview main{max-width:none;padding:0;animation:none}
+body.bondsview .shell{max-width:none}
+.stage{position:relative;overflow:hidden;background:#ffffff59}
+#bweb{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#bweb.drag{cursor:grabbing}
+#bweb .ln{fill:none;stroke-linecap:round}
+#bweb .hit{fill:none;stroke:transparent;pointer-events:stroke;cursor:pointer}
+#bweb .nd{cursor:pointer}
+#bweb .nd circle.dot{stroke:#fff}
+#bweb .nd.focus circle.dot{stroke:var(--gold)}
+#bweb text{font-family:'Alegreya Sans',sans-serif;paint-order:stroke;stroke:#fffffff0;stroke-linejoin:round;pointer-events:none}
+#bweb .nm{font-weight:800;fill:var(--ink)}
+#bweb .rl{font-style:italic;fill:var(--soft)}
+#bweb .pill rect{fill:#fff;stroke-width:1.5}
+#bweb .pill text{stroke:none;font-weight:800;fill:var(--ink)}
+#bweb .pill{cursor:pointer}
+#bweb .pill.on rect{fill:var(--ink)}#bweb .pill.on text{fill:#fff}
+.btool{position:absolute;left:8px;right:8px;top:8px;z-index:3;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.btool>*{pointer-events:auto}
+.brow1{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.brow1 .search{flex:1 1 150px;min-height:40px;font-size:15px;padding:6px 14px;border-radius:999px;box-shadow:0 3px 10px #2a2a4414}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:#fffffff2;overflow:hidden;box-shadow:0 3px 10px #2a2a4414}
+.seg button{border:0;background:none;min-height:38px;padding:4px 11px;font-weight:800;font-size:13px;cursor:pointer;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.cat{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:3px 11px;border-radius:999px;border:1px solid var(--line);background:#fffffff2;font-size:13px;font-weight:800;cursor:pointer;color:var(--ink)}
+.cat i{width:16px;height:4px;border-radius:2px;display:inline-block}
+.cat[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.cat.lines{border-style:dashed}
+.bzoom{position:absolute;left:10px;bottom:12px;z-index:3;display:flex;flex-direction:column;gap:6px}
+.bzoom button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fffffff2;font:800 18px 'Alegreya Sans',sans-serif;cursor:pointer;box-shadow:0 3px 10px #2a2a4414}
+.bbanner{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;z-index:3;background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 16px;font-weight:800;font-size:14px;display:flex;gap:10px;align-items:center;max-width:calc(100% - 140px)}
+.bbanner button{border:0;border-radius:999px;background:#fff;color:var(--ink);font-weight:800;min-height:32px;padding:2px 12px;cursor:pointer}
+.bcap{position:absolute;z-index:4;width:min(300px,80%);background:#fff;border:2px solid var(--cc,#8a7fa6);border-radius:14px;padding:10px 12px;box-shadow:0 10px 30px #2a2a4430;font-size:15px}
+.bcap p{margin:6px 0}.bcap .x{float:right;border:0;background:none;font-weight:800;cursor:pointer;color:var(--soft)}
+.sheet{position:absolute;z-index:5;left:0;right:0;bottom:0;max-height:55%;display:flex;flex-direction:column;background:#fffffff5;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px #2a2a4426;transition:transform .3s}
+.sheet.min{transform:translateY(calc(100% - 58px))}
+.sheet .hd{flex:none;display:flex;gap:8px;align-items:center;min-height:58px;padding:6px 14px;cursor:pointer;border:0;background:none;text-align:left;width:100%}
+.sheet .hd::before{content:"";position:absolute;left:50%;top:6px;width:36px;height:4px;border-radius:2px;background:var(--line);transform:translateX(-50%)}
+.sheet .hd b{font:700 18px Cinzel,serif;flex:1}
+.sheet .bd{overflow:auto;padding:0 14px 14px}
+@media(min-width:960px){.sheet{left:auto;right:12px;top:108px;bottom:12px;width:340px;max-height:none;border-radius:16px}.sheet.min{transform:translateX(calc(100% + 12px))}.sheet .hd::before{display:none}
+ .bopen{position:absolute;right:12px;top:108px;z-index:4}}
+.bopen{display:none}.sheet.min~.bopen{display:inline-flex}
+.bdl{list-style:none;margin:4px 0 0;padding:0}
+.bdl li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+.bdl li i{flex:none;width:6px;align-self:stretch;border-radius:3px}
+.bdl b button{all:unset;cursor:pointer;color:var(--acc2);font-weight:800}
+.bdl .dm{display:block;font-size:13px;color:var(--acc);margin-top:2px}
+.bridge{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;background:var(--gold);color:#fff}
+.dmtag{display:inline-block;font-size:11px;font-weight:800;border-radius:5px;padding:0 6px;background:var(--acc);color:#fff;margin-left:4px}
+.rsteps{list-style:none;margin:6px 0;padding:0;counter-reset:s}
+.rsteps li{position:relative;padding:4px 0 4px 26px;font-size:15px}
+.rsteps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:5px;width:19px;height:19px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+</style>
+<script>
+
+let B=null,bState={view:'party',steps:1,cats:new Set(),cross:false,trail:[],focus:null,trace:null,pick:false,pos:{},cam:null,anim:0,cap:null,sheet:true};
+const BCAT={family:['Family','#b0417a'],party:['The party','#3d5f9a'],ally:['Allies & help','#4f7a5a'],conflict:['Conflict','#c2553d'],faction:['Factions & deals','#a8741c'],plot:['Plot & secrets','#6b5aa6']};
+const BKIND={pc:['#3d5f9a',20],person:['#8a7fa6',12],god:['#d9a441',14],faction:['#a8741c',13],place:['#4f7a5a',13],event:['#4f506b',13]};
+const SHORT={'lady-calanthia-foxglove':'Calanthia','general-frost':'General Frost','dr-menace':'Dr. Menace','dr-grants-archer':'Archer / Dr. Grants','sun-s-homage':"Sun's Homage",'gaia-s-army':"Gaia's Army",'velvet-coil':'Velvet Coil','foxglove-syndicate':'Foxglove Syndicate','mini-kallaxes':'Mini Kallaxes','ship-collapses':'The shipwreck','ananke-chaos':'Ananke & Chaos','orpheus-eurydice':'Orpheus & Eurydice','atticus-sunshadow-bastian-ames':'Atticus'};
+const bN=id=>B.N[id];const bShort=id=>SHORT[id]||bN(id).name.split(' ')[0];
+function bLinks(){const c=bState.cats;return B.links.filter(l=>(bState.view==='dm'||l.side==='Party')&&(!c.size||c.has(l.cat)||(c.has('divine')&&l.divine)))}
+function bAdj(ls){const m={};for(const l of ls){(m[l.a]??=[]).push([l.b,l]);(m[l.b]??=[]).push([l.a,l])}return m}
+async function bLoad(){if(B)return;B=await getJSON('data/bonds.json');B.N=Object.fromEntries(B.nodes.map(n=>[n.id,n]));bBase()}
+function bBase(){const ns=B.nodes,n=ns.length;const P={};ns.forEach((d,i)=>{const a=i*2.399963,r=30*Math.sqrt(i+1);P[d.id]={x:Math.cos(a)*r,y:Math.sin(a)*r}});
+  for(let it=0;it<400;it++){const t=1-it/400;const F={};ns.forEach(d=>F[d.id]={x:0,y:0});
+   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a=P[ns[i].id],b=P[ns[j].id];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.01;const f=2600/d2;dx*=f;dy*=f;F[ns[i].id].x+=dx;F[ns[i].id].y+=dy;F[ns[j].id].x-=dx;F[ns[j].id].y-=dy}
+   for(const l of B.links){const a=P[l.a],b=P[l.b];const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;const f=(d-110)*.005;F[l.a].x+=dx*f;F[l.a].y+=dy*f;F[l.b].x-=dx*f;F[l.b].y-=dy*f}
+   ns.forEach(d=>{const p=P[d.id],f=F[d.id];p.x+=Math.max(-30,Math.min(30,(f.x-p.x*.01)*.1*t));p.y+=Math.max(-30,Math.min(30,(f.y-p.y*.01)*.1*t))})}
+  B.base=P}
+function bBridge(){const vis=bLinks();B.deg={};B.bridge={};const pcs=new Set(PCS.map(p=>p[0]));const touch={};
+  for(const l of vis){B.deg[l.a]=(B.deg[l.a]||0)+1;B.deg[l.b]=(B.deg[l.b]||0)+1;if(pcs.has(l.a))(touch[l.b]??=new Set()).add(l.a);if(pcs.has(l.b))(touch[l.a]??=new Set()).add(l.b)}
+  for(const [k,s] of Object.entries(touch))if(!pcs.has(k))B.bridge[k]=s.size}
+function bMargins(){const s=$('#bweb');const W=s?s.clientWidth:800,H=s?s.clientHeight:600;const mob=innerWidth<960;return {W,H,top:mob?104:100,bot:mob?(bState.sheet?H*.55:72):24,right:!mob&&bState.sheet?364:24,left:mob?58:64}}
+function bAvail(){const m=bMargins();return {w:m.W-m.left-m.right,h:m.H-m.top-m.bot}}
+function bAspect(){const a=bAvail();return a.w/Math.max(1,a.h)}
+
+
+function bRings(c){const A=bAdj(bLinks());const cost=l=>Object.keys(BCAT).indexOf(l.cat);const dist={[c]:0},parent={},via={},order=[c],kids={};
+  for(let i=0;i<order.length;i++){const u=order[i];if(dist[u]>=bState.steps)continue;const nb=(A[u]||[]).slice().sort((x,y)=>cost(x[1])-cost(y[1])||bShort(x[0]).localeCompare(bShort(y[0])));
+   for(const [v,l] of nb)if(dist[v]===undefined){dist[v]=dist[u]+1;parent[v]=u;via[v]=l;order.push(v);(kids[u]??=[]).push(v)}}
+  const S=Math.max(0,...Object.values(dist));const F=S<=1?[0,1]:S===2?[0,.48,1]:[0,.4,.7,1];
+  
+  const size={};for(const v of order.slice().reverse()){const own=v===c?0:1/F[dist[v]];size[v]=Math.max(own,(kids[v]||[]).reduce((t,k)=>t+size[k],0))}
+  const P={[c]:{a:0,s:0}};const place=(u,a0,a1)=>{const ks=kids[u]||[];const tot=ks.reduce((t,k)=>t+size[k],0);let a=a0;for(const k of ks){const w=(a1-a0)*size[k]/tot;P[k]={a:a+w/2,s:dist[k]};place(k,a,a+w);a+=w}};
+  place(c,-Math.PI/2,3*Math.PI/2);
+  const av=bAvail();const ax=Math.max(105,av.w/2-80),ay=Math.max(105,av.h/2-50);const perim=(a,b)=>Math.PI*(3*(a+b)-Math.sqrt((3*a+b)*(a+3*b)));
+  const g=S?Math.max(1,(size[c]||1)*72/perim(ax,ay)):1;const RX=F.map(f=>ax*g*f),RY=F.map(f=>ay*g*f);
+  const out={};for(const [k,p] of Object.entries(P))out[k]=p.s?{x:Math.cos(p.a)*RX[p.s],y:Math.sin(p.a)*RY[p.s],a:p.a,s:p.s}:{x:0,y:0,s:0};return {out,dist,via,parent}}
+
+function bRoutes(a,b){const A=bAdj(bLinks());const cost=l=>({family:1,party:1,ally:1.2,conflict:1.2,faction:1.6,plot:1.8})[l.cat];const routes=[];const banned=new Set();
+  for(let k=0;k<6&&routes.length<3;k++){const D={[a]:0},prev={},Q=[[0,a]];while(Q.length){Q.sort((x,y)=>x[0]-y[0]);const [d,u]=Q.shift();if(u===b)break;if(d>D[u])continue;for(const [v,l] of A[u]||[]){if(banned.has(l.id))continue;const nd=d+cost(l);if(D[v]===undefined||nd<D[v]){D[v]=nd;prev[v]=[u,l];Q.push([nd,v])}}}
+   if(D[b]===undefined)break;const path=[];let x=b;while(x!==a){const [u,l]=prev[x];path.unshift({from:u,l,to:x});x=u}
+   const sig=path.map(s=>s.l.id).join();if(!routes.some(r=>r.map(s=>s.l.id).join()===sig))routes.push(path);
+   const worst=path.reduce((m,s)=>cost(s.l)>=cost(m.l)?s:m,path[0]);banned.add(worst.l.id)}
+  return routes}
+function bTraceLayout(a,b,routes){const out={};const n0=Math.max(...routes.map(r=>r.length),1);const tall=bAspect()<1;const L=n0*(tall?150:200);const rows=[0,-170,170];
+  const put=(along,across)=>tall?{x:across*.9,y:along}:{x:along,y:across};out[a]=put(-L/2,0);out[b]=put(L/2,0);
+  routes.forEach((r,i)=>{const n=r.length;r.slice(0,-1).forEach((s,j)=>{if(!out[s.to])out[s.to]=put(-L/2+(j+1)*L/n,n===1?0:rows[i])})});return out}
+function viewBonds(){return `<section class="stage" id="bstage">
+  <svg id="bweb" role="img" aria-label="Web of bonds"></svg>
+  <div class="btool"><div class="brow1"><input id="bq" class="search" list="bnames" placeholder="Find a name" autocomplete="off" aria-label="Find a name"><datalist id="bnames"></datalist>
+   <span class="seg" aria-label="Steps out"><button type="button" data-s="1">1 step</button><button type="button" data-s="2">2</button><button type="button" data-s="3">3</button></span>
+   </div>
+   <div class="cats" id="bcats"></div></div>
+  <div class="bzoom"><button type="button" id="bzi" aria-label="Zoom in">+</button><button type="button" id="bzo" aria-label="Zoom out">−</button><button type="button" id="bzf" aria-label="Fit to screen">⤢</button><button type="button" id="ball" aria-label="Show everyone">◎</button></div>
+  <div id="bban"></div><div id="bcap"></div>
+  <aside class="sheet" id="bsheet"><button type="button" class="hd" id="bhd"><b id="bhn">Everyone</b><span class="small muted" id="bhs"></span></button><div class="bd" id="bdetail"></div></aside>
+  <button type="button" class="chip bopen" id="bopen">Details</button></section>`}
+async function afterBonds(id){document.body.classList.add('bondsview');bState.view=VIEW;await bLoad();const start=id==='all'?null:(B.N[id]?id:(B.N[curPC]?curPC:null));
+  const stage=$('#bstage');const fitStage=()=>{const top=stage.getBoundingClientRect().top+scrollY;const tabs=innerWidth<960?($('#tabs').offsetHeight||58):0;stage.style.height=Math.max(380,innerHeight-top-tabs)+'px'};fitStage();
+  if(!window.__bRs){addEventListener('resize',()=>{if($('#bstage')){const st=$('#bstage');const top=st.getBoundingClientRect().top+scrollY;const tabs=innerWidth<960?($('#tabs').offsetHeight||58):0;st.style.height=Math.max(380,innerHeight-top-tabs)+'px';bDraw(false)}});window.__bRs=1}
+  $('#bnames').innerHTML=B.nodes.map(n=>`<option value="${esc(n.name)}">`).join('');
+  const drawCats=()=>{$('#bcats').innerHTML=`<button type="button" class="cat" data-c="all" aria-pressed="${!bState.cats.size}">All ties</button>`+Object.entries(BCAT).concat([['divine',['Gods','#d9a441']]]).map(([k,[n,c]])=>`<button type="button" class="cat" data-c="${k}" aria-pressed="${bState.cats.has(k)}"><i style="background:${c}"></i>${n}</button>`).join('')+`<button type="button" class="cat lines" data-c="cross" aria-pressed="${bState.cross}" title="At 2 or 3 steps, also draw ties between names in the rings">Cross lines</button>`};drawCats();
+  const setSeg=()=>{document.querySelectorAll('.seg [data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===bState.steps));document.querySelectorAll('.seg [data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===bState.view))};setSeg();
+  document.querySelectorAll('.seg [data-s]').forEach(b=>b.onclick=()=>{bState.steps=+b.dataset.s;setSeg();bDraw(true)});
+  document.querySelectorAll('.seg [data-v]').forEach(b=>b.onclick=()=>{bState.view=b.dataset.v;setView(b.dataset.v);setSeg();bRefresh()});
+  $('#bcats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;const c=b.dataset.c;if(c==='all')bState.cats.clear();else if(c==='cross')bState.cross=!bState.cross;else bState.cats.has(c)?bState.cats.delete(c):bState.cats.add(c);drawCats();bRefresh()};
+  $('#bq').onchange=()=>{const n=B.nodes.find(x=>x.name.toLowerCase()===$('#bq').value.trim().toLowerCase());if(n){$('#bq').value='';bTap(n.id)}};
+  $('#ball').onclick=()=>bFocus(null);$("#bzf").onclick=()=>{bState.cam=null;bState.fitAll=true;bDraw(true);bState.cam=bState.fit;bState.fitAll=false};
+  $('#bzi').onclick=()=>bZoom(1.3);$('#bzo').onclick=()=>bZoom(1/1.3);
+  $('#bhd').onclick=()=>{bState.sheet=!bState.sheet;$('#bsheet').classList.toggle('min',!bState.sheet)};$('#bopen').onclick=()=>{bState.sheet=true;$('#bsheet').classList.remove('min')};
+  if(innerWidth<960)bState.sheet=false;$('#bsheet').classList.toggle('min',!bState.sheet);
+  bGestures($('#bweb'));if(!window.__bEsc){addEventListener('keydown',bEsc);window.__bEsc=1}
+  bState.trail=[];bState.pos={};bState.cam=null;bState.trace=null;bState.pick=false;bFocus(start)}
+function bRefresh(){if(bState.trace)bState.trace.routes=bRoutes(bState.trace.a,bState.trace.b);bDraw(true);bDetail()}
+function bEsc(e){if(e.key!=='Escape'||!$('#bweb'))return;if(bState.cap){bState.cap=null;bDraw(false);return}if(bState.trace||bState.pick){bState.trace=null;bState.pick=false;bDraw(true);bDetail();return}const t=bState.trail;if(t.length>1){t.pop();bFocus(t.pop())}else bFocus(null)}
+function bTap(id){if(bState.pick&&bState.focus&&id!==bState.focus){bStartTrace(bState.focus,id);return}bFocus(id)}
+function bFocus(id){bState.focus=id;bState.trace=null;bState.pick=false;bState.cap=null;bState.cam=null;if(id){const t=bState.trail;const i=t.indexOf(id);if(i>=0)t.splice(i+1);else t.push(id)}else bState.trail=[];
+  if(id&&B.N[id]?.kind==='pc'&&location.hash!=='#bonds-'+id)history.replaceState(null,'','#bonds-'+id);bDraw(true);bDetail()}
+function bStartTrace(a,b){bState.pick=false;bState.cap=null;bState.cam=null;bState.trace={a,b,routes:bRoutes(a,b)};bDraw(true);bDetail();if(innerWidth<960){bState.sheet=true;$('#bsheet').classList.remove('min')}}
+
+function bScene(){const vis=bLinks();
+  if(bState.trace){const {a,b,routes}=bState.trace;const out=bTraceLayout(a,b,routes);const ids=new Set(Object.keys(out));const ls=[];routes.forEach((r,i)=>r.forEach(s=>{if(!ls.some(x=>x.l===s.l))ls.push({l:s.l,route:i})}));return {out,ids,links:ls.map(x=>x.l),route:ls,role:{}}}
+  if(!bState.focus){const out={};for(const [k,p] of Object.entries(B.base))out[k]={x:p.x,y:p.y};const ids=new Set(vis.flatMap(l=>[l.a,l.b]));return {out,ids,links:vis,role:{}}}
+  const {out,dist,via}=bRings(bState.focus);const ids=new Set(Object.keys(out));const tree=new Set(Object.values(via).map(l=>l.id));const links=vis.filter(l=>ids.has(l.a)&&ids.has(l.b)&&(tree.has(l.id)||(bState.cross&&bState.steps>1)));
+  const role={};for(const [v,l] of Object.entries(via))role[v]=l.type;return {out,ids,links,role,dist,tree}}
+function bFit(out,ids){const m=bMargins();const pts=[...ids].map(i=>out[i]).filter(Boolean);if(!pts.length)return {x:0,y:0,k:1};
+  const x0=Math.min(...pts.map(p=>p.x))-75,x1=Math.max(...pts.map(p=>p.x))+75,y0=Math.min(...pts.map(p=>p.y))-35,y1=Math.max(...pts.map(p=>p.y))+50;
+  let k=Math.min(1.25,(m.W-m.left-m.right)/(x1-x0),(m.H-m.top-m.bot)/(y1-y0));
+  
+  if(innerWidth<960&&bState.focus&&!bState.trace&&bState.steps>1&&!bState.fitAll&&k<.8){k=.8;return {x:-((m.left-m.right)/2)/k,y:-((m.top-m.bot)/2)/k,k}}
+  return {x:(x0+x1)/2-((m.left-m.right)/2)/k,y:(y0+y1)/2-((m.top-m.bot)/2)/k,k}}
+function bZoom(f,cx,cy){const s=$('#bweb');const W=s.clientWidth,H=s.clientHeight;const c=bState.cam||bState.fit;if(!c)return;const k=Math.max(.1,Math.min(4,c.k*f));
+  const px=cx??W/2,py=cy??H/2;const wx=c.x+(px-W/2)/c.k,wy=c.y+(py-H/2)/c.k;bState.cam={k,x:wx-(px-W/2)/k,y:wy-(py-H/2)/k};bDraw(false)}
+function bGestures(svg){const pts=new Map();let start=null,moved=false;
+  svg.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;const c=bState.cam||bState.fit;start={cam:{...c},pts:new Map([...pts].map(([k,v])=>[k,{...v}]))}});
+  svg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)||!start)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const r=svg.getBoundingClientRect();
+   if(pts.size===1){const p0=start.pts.get(e.pointerId);if(!p0)return;const dx=e.clientX-p0.x,dy=e.clientY-p0.y;if(Math.abs(dx)+Math.abs(dy)>6&&!moved){moved=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}}if(!moved)return;svg.classList.add('drag');bState.cam={k:start.cam.k,x:start.cam.x-dx/start.cam.k,y:start.cam.y-dy/start.cam.k};bDraw(false)}
+   else if(pts.size===2){moved=true;try{svg.setPointerCapture(e.pointerId)}catch(_){}const [a,b]=[...pts.values()],[a0,b0]=[...start.pts.values()];if(!a0||!b0)return;const d=Math.hypot(a.x-b.x,a.y-b.y),d0=Math.hypot(a0.x-b0.x,a0.y-b0.y)||1;const k=Math.max(.1,Math.min(4,start.cam.k*d/d0));
+    const mx=(a.x+b.x)/2-r.left,my=(a.y+b.y)/2-r.top,W=svg.clientWidth,H=svg.clientHeight;const m0x=(a0.x+b0.x)/2-r.left,m0y=(a0.y+b0.y)/2-r.top;const wx=start.cam.x+(m0x-W/2)/start.cam.k,wy=start.cam.y+(m0y-H/2)/start.cam.k;bState.cam={k,x:wx-(mx-W/2)/k,y:wy-(my-H/2)/k};bDraw(false)}});
+  const tap=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);if(!el||!svg.contains(el))return;const r=svg.getBoundingClientRect();const p=el.closest('.pill,.hitg');const g=el.closest('.nd');
+   if(g){bTap(g.dataset.id);return}if(p){bState.cap={id:+p.dataset.l,x:e.clientX-r.left,y:e.clientY-r.top};bDraw(false);return}if(bState.cap){bState.cap=null;bDraw(false)}};
+  const end=e=>{const wasTap=pts.size===1&&!moved&&e.type==='pointerup';pts.delete(e.pointerId);if(wasTap)tap(e);svg.classList.remove('drag');if(!pts.size)setTimeout(()=>{start=null},0);else start={cam:{...(bState.cam||bState.fit)},pts:new Map([...pts].map(([k,v])=>[k,{...v}]))}};
+  svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();bZoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+  svg.addEventListener('click',e=>{if(moved){moved=false}});
+  svg.addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();bTap(g.dataset.id)}})}
+function bDraw(animate){const svg=$('#bweb');if(!svg||!B)return;bBridge();const sc=bScene();const fit=bFit(sc.out,sc.ids);bState.fit=fit;const cam1=bState.cam||fit;
+  const from=bState.pos,cam0=bState.camNow||cam1;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const dur=animate&&!reduce&&Object.keys(from).length?650:0;const t0=performance.now();cancelAnimationFrame(bState.anim);
+  const ctr=bState.focus&&!bState.trace?bState.focus:null;
+  const frame=now=>{let k=dur?Math.min(1,(now-t0)/dur):1;k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;const cur={};
+   for(const [id,p] of Object.entries(sc.out)){const f=from[id];if(!f||k===1){cur[id]={x:p.x,y:p.y};continue}
+    if(ctr){const c0=from[ctr]||{x:0,y:0};const a=Math.atan2(f.y-c0.y,f.x-c0.x),ra=Math.hypot(f.x-c0.x,f.y-c0.y),b=Math.atan2(p.y,p.x),rb=Math.hypot(p.x,p.y);let da=b-a;da=Math.atan2(Math.sin(da),Math.cos(da));const cx=c0.x*(1-k),cy=c0.y*(1-k);const r=ra+(rb-ra)*k,an=a+da*k;cur[id]={x:cx+Math.cos(an)*r,y:cy+Math.sin(an)*r}}
+    else cur[id]={x:f.x+(p.x-f.x)*k,y:f.y+(p.y-f.y)*k}}
+   const cam={x:cam0.x+(cam1.x-cam0.x)*k,y:cam0.y+(cam1.y-cam0.y)*k,k:cam0.k*Math.pow(cam1.k/cam0.k,k)};bState.camNow=cam;bRender(svg,cur,cam,sc,k);if(k<1)bState.anim=requestAnimationFrame(frame);else bState.pos=cur};
+  bState.anim=requestAnimationFrame(frame)}
+function bRender(svg,P,cam,sc,prog){const W=svg.clientWidth||800,H=svg.clientHeight||600;svg.setAttribute('viewBox',`${cam.x-W/2/cam.k} ${cam.y-H/2/cam.k} ${W/cam.k} ${H/cam.k}`);const px=v=>v/cam.k;
+  const f=bState.focus,tr=bState.trace;const show=id=>sc.ids.has(id);let h='';const routeOf={};(sc.route||[]).forEach(x=>routeOf[x.l.id]=x.route);
+  const ends=tr?new Set([tr.a,tr.b]):null;
+  sc.links.forEach((l,i)=>{const a=P[l.a],b=P[l.b];if(!a||!b)return;const near=f&&(l.a===f||l.b===f);const strong=tr||near||!f;
+   const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,len=Math.hypot(b.x-a.x,b.y-a.y)||1,off=Math.min(40,len*.12)*(i%2?1:-1)*(tr?0:1);const cx=mx-(b.y-a.y)/len*off,cy=my+(b.x-a.x)/len*off;const d=`M${a.x.toFixed(1)} ${a.y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+   const col=BCAT[l.cat][1];const on=bState.cap&&bState.cap.id===l.id;const w=tr?4:near?3:f?1.4:1.3;const op=tr?.95:near?.9:f?.45:.4;
+   h+=`<g class="hitg" data-l="${l.id}"><path class="hit" d="${d}" stroke-width="${px(16)}"/><path class="ln" d="${d}" stroke="${col}" stroke-width="${px(on?w+2:w)}" stroke-opacity="${on?1:op*Math.min(1,prog*1.4)}"${l.side==='DM'?` stroke-dasharray="${px(7)} ${px(5)}"`:''}/></g>`;
+   if(tr){const t=l.type;const tw=px(t.length*7+18),th=px(22),lx=.25*a.x+.5*cx+.25*b.x,ly=.25*a.y+.5*cy+.25*b.y;h+=`<g class="pill${on?' on':''}" data-l="${l.id}"><rect x="${(lx-tw/2).toFixed(1)}" y="${(ly-th/2).toFixed(1)}" width="${tw}" height="${th}" rx="${th/2}" stroke="${col}"/><text x="${lx.toFixed(1)}" y="${(ly+px(4.5)).toFixed(1)}" text-anchor="middle" font-size="${px(12.5)}">${esc(t)}</text></g>`}});
+  const order=B.nodes.filter(n=>show(n.id)).sort((x,y)=>(x.id===f)-(y.id===f));
+  for(const n of order){const p=P[n.id];if(!p)continue;const [col,r00]=BKIND[n.kind];const o=sc.out[n.id]||{};const deep=!tr&&f&&o.s>=2;const r0=deep?r00*.72:r00;const isF=(n.id===f&&!tr)||(ends&&ends.has(n.id));const r=px(isF?r0+10:r0);
+   const label=(deep?cam.k>=.55:f)||tr||n.kind==='pc'||n.kind==='god'||n.kind==='faction'||(B.deg[n.id]||0)>=5;const role=!tr&&f&&n.id!==f?sc.role[n.id]:'';
+   const ny=p.y+r+px(15);const ca=deep?Math.cos(o.a):0,sa=deep?Math.sin(o.a):0;const anc=deep?(ca>.25?'start':ca<-.25?'end':'middle'):'middle';const lx=deep?p.x+ca*(r+px(6)):p.x,ly=deep?p.y+sa*(r+px(8))+px(anc==='middle'?(sa>0?12:-2):4.5):ny;
+   h+=`<g class="nd${isF?' focus':''}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.name)}${role?', '+esc(role):''}"><circle class="dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${col}" stroke-width="${px(isF?4:2)}"/>`+
+    (n.kind==='pc'?`<text x="${p.x.toFixed(1)}" y="${(p.y+px(isF?6:5)).toFixed(1)}" text-anchor="middle" font-size="${px(isF?18:15)}" stroke-width="0" style="fill:#fff;font-weight:800">${esc(n.name[0])}</text>`:'')+
+    (label?`<text class="nm" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anc}" font-size="${px(isF?18:deep?12.5:14)}" stroke-width="${px(4)}">${esc(bShort(n.id))}</text>`:'')+
+    (role&&!deep?`<text class="rl" x="${p.x.toFixed(1)}" y="${(ny+px(14)).toFixed(1)}" text-anchor="middle" font-size="${px(12)}" stroke-width="${px(3.5)}">${esc(role)}</text>`:'')+
+    (B.bridge[n.id]>1?`<circle cx="${(p.x+r*.75).toFixed(1)}" cy="${(p.y-r*.75).toFixed(1)}" r="${px(5)}" fill="#a8741c" stroke="#fff" stroke-width="${px(1.5)}"/>`:'')+`</g>`}
+  svg.innerHTML=h;
+  
+  const ban=$('#bban');ban.innerHTML=bState.pick?`<div class="bbanner">Tap the name to trace to <button type="button" id="bx">Cancel</button></div>`:tr?`<div class="bbanner">${esc(bShort(tr.a))} → ${esc(bShort(tr.b))}: ${tr.routes.length||'no'} ${tr.routes.length===1?'route':'routes'} <button type="button" id="bx">Done</button></div>`:'';
+  const bx=$('#bx');if(bx)bx.onclick=()=>{bState.trace=null;bState.pick=false;bState.cam=null;bDraw(true);bDetail()};
+  const cp=$('#bcap');const c=bState.cap&&B.links.find(l=>l.id===bState.cap.id);
+  if(c){const x=Math.min(Math.max(8,bState.cap.x-150),W-310),y=Math.min(Math.max(100,bState.cap.y+14),H-170);cp.innerHTML=`<div class="bcap" style="left:${x}px;top:${y}px;--cc:${BCAT[c.cat][1]}"><button class="x" type="button" id="bcx" aria-label="Close">✕</button><span class="st" style="background:${BCAT[c.cat][1]};color:#fff;border-color:${BCAT[c.cat][1]}">${esc(c.type)}</span>${c.side==='DM'?'<span class="dmtag">DM</span>':''}<div style="margin-top:6px"><b>${esc(bN(c.a).name)}</b> and <b>${esc(bN(c.b).name)}</b></div><p>${esc(c.text)}</p>${bState.view==='dm'&&c.dm?`<p class="small" style="color:var(--acc)">DM: ${esc(c.dm)}</p>`:''}</div>`;$('#bcx').onclick=()=>{bState.cap=null;bDraw(false)}}else cp.innerHTML=''}
+function bDetail(){const el=$('#bdetail');if(!el)return;bBridge();const f=bState.focus,tr=bState.trace;
+  const trail=bState.trail.length?`<p class="small" style="margin:2px 0 8px">${bState.trail.map((id,i)=>`<button type="button" class="chip" style="min-height:28px;padding:1px 9px" data-go="${id}">${esc(bShort(id))}</button>`).join(' › ')}</p>`:'';
+  if(tr){const {a,b,routes}=tr;$('#bhn').textContent=`${bShort(a)} → ${bShort(b)}`;$('#bhs').textContent=routes.length?`${routes.length} ${routes.length===1?'route':'routes'}`:'no route';
+   el.innerHTML=routes.length?routes.map((r,i)=>`<h3 style="margin:10px 0 2px">Route ${i+1} <span class="small muted">· ${r.length} ${r.length===1?'step':'steps'}</span></h3><ol class="rsteps">${r.map(s=>`<li>${esc(s.l.text)}${s.l.side==='DM'?'<span class="dmtag">DM</span>':''}</li>`).join('')}</ol>`).join('')+`<p class="small muted">Routes prefer family and personal ties over factions and plot. Tap a label on the web to read that tie.</p>`:`<p class="muted">No route with the ties shown. Turn more categories on, or switch to the DM view.</p>`;
+   el.onclick=null;return}
+  if(!f){$('#bhn').textContent='Everyone';$('#bhs').textContent=`${bLinks().length} ties`;el.innerHTML=`<p class="small muted" style="margin:0 0 8px">${bLinks().length} ties between ${B.nodes.length} names${bState.view==='party'?' that the party knows':', including what only the DM knows'}. Gold dots mark bridges: names tied to two or more of the party. Tap any name to centre it.</p><div class="chips">${PCS.map(([p,n])=>`<button class="chip" type="button" data-go="${p}">${n}</button>`).join('')}</div>`;el.onclick=e=>{const b=e.target.closest('[data-go]');if(b)bFocus(b.dataset.go)};return}
+  const n=bN(f);const mine=bLinks().filter(l=>l.a===f||l.b===f).sort((x,y)=>Object.keys(BCAT).indexOf(x.cat)-Object.keys(BCAT).indexOf(y.cat));
+  $('#bhn').textContent=n.name;$('#bhs').textContent=`${mine.length} ${mine.length===1?'tie':'ties'}`;
+  const opts=B.nodes.filter(x=>x.id!==f).sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+  el.innerHTML=`${trail}<div class="row" style="gap:6px">${B.bridge[f]>1?`<span class="bridge">Bridge · ${B.bridge[f]}</span>`:''}<span class="small muted">${{pc:'Party member',person:'Person',god:'God or power',faction:'Faction',place:'Place',event:'Event'}[n.kind]}</span></div>
+   <div class="chips" style="margin:8px 0">${n.lore?`<a class="chip" href="#e-${n.lore}">Read their lore</a>`:''}${n.kind==='pc'?`<a class="chip" href="#hero-${f}">Hero page</a>`:''}</div>
+   <div class="card" style="padding:10px 12px;margin:6px 0 10px;background:#fff"><b>Trace a route</b><div class="row" style="margin-top:6px"><select id="bto" class="search" style="flex:1 1 140px;min-height:40px;font-size:15px">${opts}</select><button class="chip on" type="button" id="bgo">Trace</button></div><button type="button" class="chip" id="bpick" style="margin-top:6px">Or tap a name on the web</button></div>
+   <ul class="bdl">${mine.map(l=>{const o=l.a===f?l.b:l.a;return `<li><i style="background:${BCAT[l.cat][1]}"></i><div><b><button type="button" data-go="${o}">${esc(bN(o).name)}</button></b> <span class="small muted">${esc(l.type)}</span>${l.side==='DM'?'<span class="dmtag">DM</span>':''}<div class="small">${esc(l.text)}</div>${bState.view==='dm'&&l.dm?`<span class="dm">DM: ${esc(l.dm)}</span>`:''}</div></li>`}).join('')||'<li class="muted">No ties with the current filters.</li>'}</ul>`;
+  const pcs=PCS.map(p=>p[0]).filter(p=>p!==f&&B.N[p]);if(pcs.length)$('#bto').value=pcs[0];
+  el.onclick=e=>{const b=e.target.closest('[data-go]');if(b){bFocus(b.dataset.go);return}if(e.target.id==='bgo')bStartTrace(f,$('#bto').value);if(e.target.id==='bpick'){bState.pick=true;if(innerWidth<960){bState.sheet=false;$('#bsheet').classList.add('min')}bDraw(false)}}}
+</script>
+
+<style>
+.tl{position:relative;margin:10px 0 0;padding-left:34px}
+.tl::before{content:"";position:absolute;left:14px;top:6px;bottom:6px;width:2px;background:#ffffffcc}
+.tl .ev{position:relative;margin:0 0 10px}
+.tl .ev::before{content:"";position:absolute;left:-26px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.tl .ev .card{padding:10px 14px}.tl .when{font-size:13px;font-weight:800;color:var(--acc2)}
+.tl .more{background:none;border:0;color:var(--acc2);font-weight:800;font-size:14px;padding:4px 0;cursor:pointer}
+</style>
+<script>
+
+let PL=null,plotMode='threads',plotSel=new Set(),plotBeat=null,plotFocus=null;
+const PCOL=['#b0417a','#3d5f9a','#4f7a5a','#c2553d','#a8741c','#6b5aa6','#2a8a8a','#8a4f2a','#5a6b9a','#9a3d6b','#3d7a3d','#b06a1a','#4a4a8a','#7a7a2a','#2a6b9a','#8a2a4a','#5a8a5a'];
+const PCC={esme:'#c2553d',kaelen:'#3d5f9a',fern:'#4f7a5a',sunshine:'#a8741c',brutus:'#6b5aa6'};
+function plotLines(){return plotMode==='threads'?PL.threads.map((t,i)=>({id:t.id,name:t.title,desc:t.desc,col:PCOL[i%PCOL.length],has:b=>b.threads.includes(t.id)})):PCS.map(([p,n])=>({id:p,name:n,desc:'',col:PCC[p],has:b=>b.pcs.includes(p)}))}
+function viewPlots(){return `<div class="row" style="justify-content:space-between"><h1 style="margin:0">Plots</h1><span class="row" style="gap:6px"><span class="seg" aria-label="View"><button type="button" data-pv="lines">Lines</button><button type="button" data-pv="map">Map</button></span><span class="seg" aria-label="Lines"><button type="button" data-pm="threads">Story threads</button><button type="button" data-pm="chars">Characters</button></span></span></div>
+  <p class="muted" style="margin:4px 0 10px">Each line is a story, told in order. Where lines meet on the same moment, the stories cross. Tap any stop to read it.</p>
+  <details class="plpick"${innerWidth>=640?' open':''}><summary><span id="plsum">All lines</span>&nbsp;· choose lines</summary><div class="cats" id="plc" style="flex-wrap:wrap;margin-top:8px"></div></details>
+  <section class="card plotwrap" id="plinesbox"><div class="plab" id="plab"></div><div class="pscroll" id="pscroll"><svg id="psvg" aria-label="Story lines"></svg></div></section>
+  <section id="pmap" hidden></section>
+  ${VIEW==='dm'?`<div class="sec dmzone"><h2>DM: compendium timelines</h2><div class="grid">${TL.map(t=>`<a class="tile" href="#tl-${t.id}"><b>${esc(PCN[t.id]?PCN[t.id]+'’s story':t.title)}</b><span>${t.rows.length} moments</span></a>`).join('')}</div></div>`:''}`}
+async function afterPlots(){if(!PL)PL=await getJSON('data/plots.json');wireSeg();
+  document.querySelectorAll('[data-pm]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.pm===plotMode);b.onclick=()=>{plotMode=b.dataset.pm;plotSel.clear();plotFocus=null;plotBeat=null;document.querySelectorAll('[data-pm]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pm===plotMode));plotDraw()}});
+  $('#plc').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;const id=b.dataset.l;if(id==='all')plotSel.clear();else plotSel.has(id)?plotSel.delete(id):plotSel.add(id);plotDraw()};
+  const setPv=()=>{popClose();document.querySelectorAll('[data-pv]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pv===plotView));$('#plinesbox').hidden=plotView!=='lines';$('#pmap').hidden=plotView!=='map';plotDraw()};
+  document.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{plotView=b.dataset.pv;setPv()});document.querySelectorAll('[data-pv]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pv===plotView));$('#plinesbox').hidden=plotView!=='lines';$('#pmap').hidden=plotView!=='map';
+  $('#psvg').onclick=e=>{const g=e.target.closest('[data-b]');if(g){e.stopPropagation();plotBeat=+g.dataset.b;plotDraw();plotOpenBeat(plotBeat);return}const l=e.target.closest('[data-line]');if(l){plotFocus=plotFocus===l.dataset.line?null:l.dataset.line;plotDraw()}};
+  $('#plab').onclick=e=>{const l=e.target.closest('[data-line]');if(l){plotFocus=plotFocus===l.dataset.line?null:l.dataset.line;plotDraw()}};
+  if(!window.__pRs){addEventListener('resize',()=>{if($('#psvg'))plotDraw()});window.__pRs=1}
+  plotDraw()}
+function plotDraw(){const lines=plotLines();const shown=lines.filter(l=>!plotSel.size||plotSel.has(l.id));
+  $('#plc').innerHTML=`<button type="button" class="cat" data-l="all" aria-pressed="${!plotSel.size}">All lines</button>`+lines.map(l=>`<button type="button" class="cat" data-l="${l.id}" aria-pressed="${plotSel.has(l.id)}" title="${esc(l.desc)}"><i style="background:${l.col}"></i>${esc(l.name)}</button>`).join('');
+  if(plotView==='map'){plotMap();$('#plsum').textContent=plotSel.size?`${plotSel.size} of ${lines.length} lines`:`All ${lines.length} lines`;return}
+  $('#plsum').textContent=plotSel.size?`${plotSel.size} of ${lines.length} lines`:`All ${lines.length} lines`;
+  const beats=PL.beats.filter(b=>shown.some(l=>l.has(b)));const box=$('#pscroll');const avail=Math.max(280,box.clientWidth||800);
+  const vert=avail<640;const wrap=$('.plotwrap');wrap.classList.toggle('vert',vert);
+  
+  const acts=[];let last=-1;beats.forEach(b=>{if(b.act!==last){acts.push({a:b.act,ids:[]});last=b.act}acts.at(-1).ids.push(b.id)});
+  const pos={},P=(l,b)=>pos[l.id+':'+b.id];let h='',W,H;const t=(s,n)=>s.length>n?s.slice(0,Math.max(1,n-1))+'…':s;
+  if(!vert){const GAP=14,L=0,R=26;const CW=Math.min(130,(avail-L-R-GAP*(acts.length+1))/Math.max(1,beats.length));
+    const labMode=CW>=78?'flat':CW>=30?'tilt':'none';const TOP=labMode==='flat'?78:labMode==='tilt'?120:44;const RH=Math.max(32,Math.min(44,(innerHeight*.62-TOP)/Math.max(1,shown.length)));
+    const x={};let cx=GAP;acts.forEach(a=>{a.x0=cx;a.ids.forEach(id=>{x[id]=cx+CW/2;cx+=CW});a.x1=cx;cx+=GAP});W=avail;H=TOP+shown.length*RH+12;
+    const y={};shown.forEach((l,i)=>y[l.id]=TOP+i*RH+RH/2);
+    let qh='';const qv=plotQ?PL.questions.filter(q=>x[q.r]!==undefined):[];const lanes=[];const QL={};const endX=q=>q.a!==null&&x[q.a]!==undefined?x[q.a]:W-8;
+    qv.sort((a,b)=>x[a.r]-x[b.r]).forEach(q=>{let k=lanes.findIndex(e=>e<x[q.r]-16);if(k<0){k=lanes.length;lanes.push(0)}lanes[k]=endX(q);QL[q.id]=k});
+    const QTOP=H+6,QRH=22;H+=lanes.length?lanes.length*QRH+30:0;
+    if(lanes.length)qh+=`<text class="pact" x="6" y="${QTOP+12}">Open questions</text>`;
+    qv.forEach(q=>{const yy=QTOP+24+QL[q.id]*QRH,x0=x[q.r],x1=endX(q),done=q.a!==null&&x[q.a]!==undefined;qh+=`<g data-q="${q.id}" style="cursor:pointer"><title>${esc(q.q)}</title><line x1="${x0}" x2="${x1}" y1="${yy}" y2="${yy}" stroke="${done?'#4f7a5a':'#c2553d'}" stroke-width="3" ${done?'':'stroke-dasharray="3 5"'} stroke-linecap="round"/><circle cx="${x0}" cy="${yy}" r="8" fill="#c2553d"/><text x="${x0}" y="${yy+4}" text-anchor="middle" class="qm">?</text>${done?`<circle cx="${x1}" cy="${yy}" r="8" fill="#4f7a5a"/><text x="${x1}" y="${yy+4}" text-anchor="middle" class="qm">✓</text>`:''}</g>`});
+    h+=acts.map((a,i)=>`<rect x="${a.x0-4}" y="4" width="${a.x1-a.x0+8}" height="${H-8}" rx="8" fill="${i%2?'#ffffff40':'#ffffff8c'}"/><text class="pact" x="${(a.x0+a.x1)/2}" y="22" text-anchor="middle">${esc(t(PL.acts[a.a],Math.floor((a.x1-a.x0)/7.5)))}</text>`).join('');
+    if(labMode==='flat')h+=beats.map(b=>`<text class="pbt${plotBeat===b.id?' on':''}" data-b="${b.id}" x="${x[b.id]}" y="${TOP-26}" text-anchor="middle">${esc(t(b.t,Math.floor(CW/6.2)))}</text>`).join('');
+    if(labMode==='tilt')h+=beats.map(b=>`<text class="pbt${plotBeat===b.id?' on':''}" data-b="${b.id}" transform="translate(${x[b.id]-2} ${TOP-12}) rotate(-50)">${esc(t(b.t,18))}</text>`).join('');
+    if(labMode==='none'&&plotBeat!==null&&x[plotBeat]!==undefined){const b=PL.beats[plotBeat];h+=`<text class="pbt on" x="${Math.min(Math.max(x[plotBeat],60),W-60)}" y="${TOP-10}" text-anchor="middle">${esc(b.t)}</text>`}
+    for(const b of beats){const on=shown.filter(l=>l.has(b));if(on.length>1){const ys=on.map(l=>y[l.id]);h+=`<line x1="${x[b.id]}" x2="${x[b.id]}" y1="${Math.min(...ys)}" y2="${Math.max(...ys)}" stroke="${plotBeat===b.id?'#2a2a44':'#2a2a4430'}" stroke-width="${plotBeat===b.id?3:Math.min(6,CW*.35)}" stroke-linecap="round"/>`}}
+    for(const l of shown){for(const b of beats)pos[l.id+':'+b.id]=[x[b.id],y[l.id]];}
+    plotLinesSvg();
+    function plotLinesSvg(){for(const l of shown){const pts=beats.filter(b=>l.has(b));if(!pts.length)continue;const op=plotFocus&&plotFocus!==l.id?.15:1;const [x0]=P(l,pts[0]),[x1]=P(l,pts.at(-1)),yy=y[l.id];
+      h+=`<g data-line="${l.id}" opacity="${op}" style="cursor:pointer"><line x1="${x0}" x2="${x1}" y1="${yy}" y2="${yy}" stroke="${l.col}" stroke-width="5" stroke-linecap="round"/><line x1="${x1}" x2="${W-8}" y1="${yy}" y2="${yy}" stroke="${l.col}" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/></g>`;
+      const r=Math.max(3.5,Math.min(8,CW*.3));for(const b of pts){const sel=plotBeat===b.id;const shared=shown.filter(m=>m.has(b)).length>1;h+=`<g data-b="${b.id}" opacity="${op}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(b.t)}"><title>${esc(b.t)}</title><circle cx="${P(l,b)[0]}" cy="${yy}" r="${Math.max(r+6,10)}" fill="transparent"/><circle cx="${P(l,b)[0]}" cy="${yy}" r="${sel?r+3:r}" fill="${shared||sel?'#fff':l.col}" stroke="${l.col}" stroke-width="${shared||sel?3:2}"/></g>`}}}
+    h+=qh;$('#plab').style.paddingTop=TOP+'px';$('#plab').innerHTML=shown.map(l=>`<button type="button" data-line="${l.id}" style="height:${RH}px;opacity:${plotFocus&&plotFocus!==l.id?.35:1}"><i style="background:${l.col}"></i><span title="${esc(l.name)}">${esc(l.name)}</span></button>`).join('')}
+  else{const LBL=Math.min(170,avail*.42);const CWv=Math.min(34,(avail-LBL-24)/Math.max(1,shown.length));const RH=30,TOPv=10;const x={};shown.forEach((l,i)=>x[l.id]=14+i*CWv+CWv/2);
+    const y={};let cy=TOPv;acts.forEach(a=>{cy+=22;a.y=cy-8;a.ids.forEach(id=>{y[id]=cy+RH/2;cy+=RH})});W=avail;H=cy+30;const LX=14+shown.length*CWv+10;
+    h+=acts.map(a=>`<text class="pact ph" x="${LX}" y="${a.y}">${esc(PL.acts[a.a]).toUpperCase()}</text>`).join('');
+    for(const b of beats){const on=shown.filter(l=>l.has(b));if(on.length>1){const xs=on.map(l=>x[l.id]);h+=`<line x1="${Math.min(...xs)}" x2="${Math.max(...xs)}" y1="${y[b.id]}" y2="${y[b.id]}" stroke="${plotBeat===b.id?'#2a2a44':'#2a2a4430'}" stroke-width="${plotBeat===b.id?3:6}" stroke-linecap="round"/>`}
+     h+=`<g data-b="${b.id}" style="cursor:pointer"><rect x="0" y="${y[b.id]-RH/2}" width="${W}" height="${RH}" fill="transparent"/><text class="pbt${plotBeat===b.id?' on':''}" x="${LX}" y="${y[b.id]+4}">${esc(b.t)}</text></g>`}
+    for(const l of shown){const pts=beats.filter(b=>l.has(b));if(!pts.length)continue;const op=plotFocus&&plotFocus!==l.id?.15:1;const y0=y[pts[0].id],y1=y[pts.at(-1).id];
+     h+=`<g data-line="${l.id}" opacity="${op}"><line x1="${x[l.id]}" x2="${x[l.id]}" y1="${y0}" y2="${y1}" stroke="${l.col}" stroke-width="5" stroke-linecap="round"/><line x1="${x[l.id]}" x2="${x[l.id]}" y1="${y1}" y2="${H-6}" stroke="${l.col}" stroke-width="3" stroke-dasharray="2 7"/></g>`;
+     for(const b of pts){const sel=plotBeat===b.id;const shared=shown.filter(m=>m.has(b)).length>1;h+=`<g data-b="${b.id}" opacity="${op}" style="cursor:pointer"><circle cx="${x[l.id]}" cy="${y[b.id]}" r="${sel?8:6}" fill="${shared||sel?'#fff':l.col}" stroke="${l.col}" stroke-width="${shared||sel?3:2}"/></g>`}}
+    $('#plab').innerHTML=''}
+  const svg=$('#psvg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);svg.innerHTML=h;
+  if(plotBeat!==null&&!beats.some(b=>b.id===plotBeat)){plotBeat=null;popClose()}}
+
+let plotView='lines',plotQ=false,plotAct=7,plotTimer=0;
+
+const PLACEXY={lanthis:[84,19],underworld:[17,24],eternia:[46,62],island:[95,38],tartarus:[90,93]};
+
+function popClose(){const p=$('#ppop');if(p)p.remove()}
+function popOpen(html,rect,dock){popClose();const p=document.createElement('div');p.id='ppop';p.className='ppop';p.setAttribute('role','dialog');
+  p.innerHTML=`<button type="button" class="ppx" aria-label="Close">×</button>`+html;document.body.appendChild(p);
+  if(innerWidth>=640&&dock){const d=dock.getBoundingClientRect();p.style.maxHeight=Math.max(200,d.height-86)+'px';const w=p.offsetWidth;const left=(rect.left+rect.width/2)>(d.left+d.width/2)?d.left+12:d.right-w-12;p.style.left=left+scrollX+'px';p.style.top=d.top+12+scrollY+'px'}
+  else if(innerWidth>=640){const w=p.offsetWidth,h=p.offsetHeight;let left=rect.right+14;if(left+w>innerWidth-12)left=rect.left-w-14;if(left<12)left=Math.max(12,Math.min(innerWidth-w-12,rect.left+rect.width/2-w/2));
+   let top=rect.top+rect.height/2-60;top=Math.max(12,Math.min(innerHeight-h-12,top));p.style.left=left+scrollX+'px';p.style.top=top+scrollY+'px'}
+  p.querySelector('.ppx').onclick=popClose;return p}
+if(!window.__popW){document.addEventListener('click',e=>{const p=$('#ppop');if(p&&!p.contains(e.target)&&!e.target.closest('[data-b],[data-place],.mctl,[data-jb],[data-rum],[data-kn]'))popClose()});
+  addEventListener('keydown',e=>{if(e.key==='Escape')popClose()});addEventListener('hashchange',popClose);window.__popW=1}
+function beatHtml(b,full){const link=loreLinker(null);const lines=plotLines().filter(l=>l.has(b));
+  return `<p class="small muted" style="margin:0">${esc(PL.acts[b.act])} · ${esc(PL.places[b.place])}</p><h3 style="margin:2px 0 6px">${esc(b.t)}</h3><p style="margin:0 0 8px">${link(b.text)}</p>`+
+   (full?`<div class="chips">${lines.map(l=>`<span class="chip" style="cursor:default"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${l.col}"></i>${esc(l.name)}</span>`).join('')}</div>`:'')}
+function plotOpenBeat(id){const b=PL.beats[id];const el=document.querySelector(`#psvg g[data-b="${id}"]`);if(!b||!el)return;
+  const lines=plotLines().filter(l=>!plotSel.size||plotSel.has(l.id));const seq=PL.beats.filter(x=>lines.some(l=>l.has(x))).map(x=>x.id);const k=seq.indexOf(id);
+  const p=popOpen(beatHtml(b,true)+`<div class="ppnav"><button type="button" class="chip" data-nav="${seq[k-1]??''}" ${k>0?'':'disabled'}>‹ Earlier</button><span class="small muted">${k+1} of ${seq.length}</span><button type="button" class="chip" data-nav="${seq[k+1]??''}" ${k<seq.length-1?'':'disabled'}>Later ›</button></div>`,el.getBoundingClientRect());
+  p.onclick=e=>{const n=e.target.closest('[data-nav]');if(n&&n.dataset.nav!==''){e.stopPropagation();plotBeat=+n.dataset.nav;plotDraw();plotOpenBeat(plotBeat)}}}
+function plotDetail(){}
+
+function plotMap(open){const box=$('#pmap');if(!box)return;const lines=plotLines();const shown=lines.filter(l=>!plotSel.size||plotSel.has(l.id));
+  const vis=b=>shown.some(l=>l.has(b));const nA=PL.acts.length;
+  const route=[];for(let i=0;i<=plotAct;i++){const ps=[...new Set(PL.beats.filter(b=>b.act===i).map(b=>b.place))];for(const p of ps)if(route.at(-1)!==p)route.push(p)}
+  const curPlaces=[...new Set(PL.beats.filter(b=>b.act===plotAct).map(b=>b.place))];
+  const VW=150,VH=100,P=p=>[PLACEXY[p][0]*1.5,PLACEXY[p][1]];let legs='';
+  for(let i=1;i<route.length;i++){const [x0,y0]=P(route[i-1]),[x1,y1]=P(route[i]);const dx=x1-x0,dy=y1-y0;const bend=i%2?.18:-.18;const mx=(x0+x1)/2-dy*bend,my=(y0+y1)/2+dx*bend;const last=i===route.length-1;
+   const d=`M${x0} ${y0} Q${mx} ${my} ${x1} ${y1}`;legs+=`<path d="${d}" class="mleg-c"/><path d="${d}" class="mleg${last?' now':''}" marker-end="url(#marr${last?'n':''})"/>`}
+  const count=p=>PL.beats.filter(b=>b.act<=plotAct&&b.place===p&&vis(b)).length;const seen=new Set(route);
+  box.innerHTML=`<div class="pmapwrap"><div class="pmapimg"><img src="Asteria_World.jpg" alt="Map of Asteria">
+   <svg viewBox="0 0 ${VW} ${VH}" aria-hidden="true"><defs><marker id="marr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2440"/></marker><marker id="marrn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>${legs}</svg>
+   ${Object.entries(PLACEXY).filter(([p])=>seen.has(p)).map(([p,[x,y]])=>{const n=count(p);return `<button type="button" class="mpin${x>85?' r':''}${curPlaces.includes(p)?' cur':''}${p==='tartarus'?' off':''}" style="left:${x}%;top:${y}%" data-place="${p}"><b>${esc(PL.places[p])}</b>${p==='tartarus'?'<span>hidden realm</span>':''}<em>${n}</em></button>`}).join('')}</div>
+   <div class="mctl"><button type="button" data-step="-1" aria-label="Earlier chapter" ${plotAct?'':'disabled'}>‹</button><span><small>Chapter ${plotAct+1} of ${nA}</small><b>${esc(PL.acts[plotAct])}</b></span><button type="button" data-step="1" aria-label="Later chapter" ${plotAct<nA-1?'':'disabled'}>›</button><button type="button" class="mplay" id="pplay">${plotTimer?'❚❚ Pause':'▶ Play'}</button></div></div>
+   <p class="small muted" style="margin:8px 2px 0">The dark line is the party's journey so far; the white leg is the latest. Step through the chapters, or tap a place to read everything that happened there.</p>`;
+  const step=d=>{plotAct=Math.max(0,Math.min(nA-1,plotAct+d));plotMap(true)};
+  box.querySelectorAll('[data-step]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(plotTimer){clearInterval(plotTimer);plotTimer=0}step(+b.dataset.step)});
+  $('#pplay').onclick=e=>{e.stopPropagation();if(plotTimer){clearInterval(plotTimer);plotTimer=0;plotMap();return}if(plotAct>=nA-1)plotAct=0;else plotAct++;plotMap(true);
+   plotTimer=setInterval(()=>{if(!$('#pmap')||$('#pmap').hidden||plotAct>=nA-1){clearInterval(plotTimer);plotTimer=0;if($('#pmap'))plotMap(true);return}plotAct++;plotMap(true)},3500)};
+  box.querySelectorAll('[data-place]').forEach(b=>b.onclick=e=>{e.stopPropagation();mapPop(b.dataset.place,false)});
+  if(open)mapPop(curPlaces[curPlaces.length-1],true);else popClose()}
+function mapPop(place,chapterOnly){const pin=document.querySelector(`#pmap [data-place="${place}"]`);if(!pin)return;
+  const shown=plotLines().filter(l=>!plotSel.size||plotSel.has(l.id));const vis=b=>shown.some(l=>l.has(b));
+  const bs=PL.beats.filter(b=>(chapterOnly?b.act===plotAct:b.act<=plotAct)&&b.place===place&&vis(b));
+  const head=chapterOnly?`<p class="small muted" style="margin:0">Chapter ${plotAct+1} · ${esc(PL.places[place])}</p><h3 style="margin:2px 0 8px">${esc(PL.acts[plotAct])}</h3>`:`<p class="small muted" style="margin:0">${bs.length} ${bs.length===1?'moment':'moments'} so far</p><h3 style="margin:2px 0 8px">${esc(PL.places[place])}</h3>`;
+  let last=-1;const items=bs.map(b=>{const g=!chapterOnly&&b.act!==last?`<p class="ppch">${esc(PL.acts[b.act])}</p>`:'';last=b.act;return g+`<details class="ppm"><summary>${esc(b.t)}</summary><p>${loreLinker(null)(b.text)}</p></details>`}).join('');
+  popOpen(head+(items||'<p class="muted">Nothing here on the chosen lines.</p>'),pin.getBoundingClientRect(),$('#pmap .pmapimg'))}
+
+
+
+let JN=null,jSel='relics',jTab='quests';
+const JCAT=[['main','Main quests'],['personal','Personal quests'],['side','Side quests']];
+function jq(id){return JN.quests.find(x=>x.id===id)}
+function viewJournal(){return `<div class="row" style="justify-content:space-between"><h1 style="margin:0">Journal</h1><span class="row" style="gap:6px"><span class="seg" aria-label="Journal"><button type="button" data-jt="quests">Quests</button><button type="button" data-jt="myst">Mysteries</button></span>${viewSeg()}</span></div>
+  <div id="jbody" style="margin-top:12px"></div>`}
+async function afterJournal(sel){if(!JN)JN=await getJSON('data/journal.json');if(!PL)PL=await getJSON('data/plots.json');wireSeg();
+  if(sel&&jq(sel)){jSel=sel;jTab='quests'}
+  document.querySelectorAll('[data-jt]').forEach(b=>b.onclick=()=>{jTab=b.dataset.jt;jDraw()});jDraw();if(sel&&innerWidth<900){const d=$('#jdet');if(d)d.scrollIntoView({block:'start'})}}
+function jRow(x){const done=x.cat==='done';const kids=JN.quests.filter(k=>k.parent===x.id);
+  return `<li><button type="button" class="jrow${x.id===jSel?' on':''}${x.parent?' sub':''}" data-jq="${x.id}">${x.pc?`<i class="qdot" style="background:${PCC[x.pc]}"></i>`:''}<span>${done?'✓ ':''}${esc(x.title)}${x.roster?` <small class="muted">${x.roster.known.length} of ${x.roster.total}</small>`:''}</span>${x.new&&!done?'<em class="qnew" title="Updated last session">new</em>':''}</button>${kids.length?`<ul class="jsub">${kids.map(jRow).join('')}</ul>`:''}</li>`}
+function jDraw(){document.querySelectorAll('[data-jt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.jt===jTab));const box=$('#jbody');
+  if(jTab==='myst'){box.innerHTML=jMyst();box.onclick=jClick;return}
+  const Qs=JN.quests;let L='';
+  for(const [c,n] of JCAT){const qs=Qs.filter(x=>x.cat===c&&!x.parent);if(!qs.length)continue;L+=`<h4>${n}</h4>`;
+   if(c==='side'){for(const p of JN.places){const ps=qs.filter(x=>x.place===p);if(ps.length)L+=`<p class="qplace">${esc(p)}</p><ul>${ps.map(jRow).join('')}</ul>`}}
+   else L+=`<ul>${qs.map(jRow).join('')}</ul>`}
+  const dn=Qs.filter(x=>x.cat==='done');L+=`<details class="qdone"${dn.some(x=>x.id===jSel)?' open':''}><summary>Completed (${dn.length})</summary><ul>${dn.map(jRow).join('')}</ul></details>`;
+  box.innerHTML=`<div class="jgrid"><nav class="card qj jlist" aria-label="Quests">${L}</nav><article class="card qd jdet" id="jdet">${jDetail(jq(jSel)||Qs[0])}</article></div>`;
+  box.onclick=jClick}
+function jBeat(b){return b==null?'':`<button type="button" class="qbeat" data-jb="${b}">${esc(PL.beats[b].t)}</button>`}
+function jDetail(x){const dm=VIEW==='dm';const cat={main:'Main quest',personal:'Personal quest',side:'Side quest',done:'Completed'}[x.cat];
+  const done=x.obj.filter(o=>o.done),open=x.obj.filter(o=>!o.done);const mys=JN.mysteries.filter(m=>m.quests.includes(x.id)&&m.a===null);
+  const link=loreLinker(null);
+  const par=x.parent?jq(x.parent):null;
+  const roster=x.roster?`<div class="jros"><p class="small muted" style="margin:0 0 6px"><b>${x.roster.known.length} of ${x.roster.total} known</b></p><div class="jpips">${Array.from({length:x.roster.total},(_,i)=>`<i class="${i<x.roster.known.length?'on':''}"></i>`).join('')}</div>
+    <div class="jcards">${x.roster.known.map(id=>{const k=jq(id);return `<button type="button" class="jcard" data-jq="${id}"><b>${esc(k.title)}</b><span class="small muted">Last seen: ${esc(k.last||'unknown')}</span></button>`}).join('')}${Array.from({length:x.roster.total-x.roster.known.length},()=>`<div class="jcard unk"><b>?</b><span class="small muted">Not yet found</span></div>`).join('')}</div></div>`:'';
+  return `${par?`<p class="small" style="margin:0 0 4px"><button type="button" class="jlb" data-jq="${par.id}">‹ ${esc(par.title)}</button></p>`:''}${x.last?`<p class="jlast"><b>Last seen:</b> ${esc(x.last)}</p>`:''}<p class="small muted" style="margin:0">${cat}${x.place?' · '+esc(x.place):''}${x.began!=null?` · began in “${esc(PL.beats[x.began].t)}”`:''}</p><h2 style="margin:2px 0 6px">${esc(x.title)}</h2><p style="margin:0 0 6px">${link(x.summary)}</p>${roster}
+   <h4>Objectives</h4><ul class="qobj">${open.map(o=>`<li>${esc(o.t)}${o.b!=null?' '+jBeat(o.b):''}${o.lead?`<span class="jlead">${link(o.lead)}</span>`:''}${dm&&o.check?' <span class="jchk" title="Not stated plainly in the party sources">⚑ check</span>':''}</li>`).join('')}${done.map(o=>`<li class="dn">${esc(o.t)} ${jBeat(o.b)}${dm&&o.check?' <span class="jchk">⚑ check</span>':''}</li>`).join('')}</ul>
+   <h4>Journal</h4><ol class="qlog">${x.log.map(l=>`<li><b><button type="button" class="jlb" data-jb="${l.b}">${esc(PL.acts[PL.beats[l.b].act])} · ${esc(PL.beats[l.b].t)}</button></b>${link(l.t)}</li>`).join('')}</ol>
+   ${x.links.length||mys.length?`<div class="qlinks">${x.links.length?`<p class="small muted">Connected quests</p><div class="chips">${x.links.map(i=>`<button type="button" class="chip" data-jq="${i}">${esc(jq(i).title)}</button>`).join('')}</div>`:''}
+   ${mys.length?`<p class="small muted">Mysteries this quest could answer</p><div class="chips">${mys.map(m=>`<button type="button" class="chip" data-jm="${m.id}">? ${esc(m.q)}</button>`).join('')}</div>`:''}</div>`:''}
+   ${dm&&x.src.length?`<p class="small dmonly" style="margin-top:12px">DM · tracker: ${x.src.map(i=>Q.quests[i]?`<a href="#q-${i}">${i}</a>`:i).join(', ')} · <a href="#quests-all">full tracker</a></p>`:''}`}
+function jMyst(){const op=JN.mysteries.filter(m=>m.a===null),so=JN.mysteries.filter(m=>m.a!==null);const link=loreLinker(null);
+  const card=m=>`<li class="card jm" id="jm-${m.id}"><h3 style="margin:0 0 4px">${m.a===null?'?':'✓'} ${esc(m.q)}</h3>${m.ans?`<p style="margin:0 0 6px">${m.a===null?'<b>So far:</b> ':''}${link(m.ans.replace(/^Partly known:\s*/,''))}</p>`:''}
+   <p class="small" style="margin:0">Raised in ${jBeat(m.r)}${m.a!==null?` · answered in ${jBeat(m.a)}`:''}</p>${m.quests.length?`<div class="chips" style="margin-top:6px">${m.quests.map(i=>`<button type="button" class="chip" data-jq="${i}">${esc(jq(i).title)}</button>`).join('')}</div>`:''}</li>`;
+  return `<p class="muted" style="margin:0 0 10px">Questions the party is still trying to answer. Tap a quest to follow the lead.</p><ul class="jms">${op.map(card).join('')}</ul>
+   <details class="qdone"><summary>Solved (${so.length})</summary><ul class="jms">${so.map(card).join('')}</ul></details>`}
+function jClick(e){const q=e.target.closest('[data-jq]');if(q){jSel=q.dataset.jq;jTab='quests';jDraw();const d=$('#jdet');if(d&&innerWidth<900)d.scrollIntoView({behavior:'smooth',block:'start'});return}
+  const b=e.target.closest('[data-jb]');if(b){e.stopPropagation();popOpen(beatHtml(PL.beats[+b.dataset.jb],false)+`<a class="small" href="#plots">Open in Plots ›</a>`,b.getBoundingClientRect());return}
+  const m=e.target.closest('[data-jm]');if(m){jTab='myst';jDraw();const c=$('#jm-'+m.dataset.jm);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash')}}}
+
+
+
+
+let PP=null;const JPLACE={underworld:'The Underworld',eternia:'Eternia',lanthis:'Lanthis',0:'The island in the Siren Sea',1:'True Tartarus'};
+function mapSeen(x){return `<span class="mseen ${x==='Visited'?'v':''}">${esc(x)}</span>`}
+function viewMapParty(){return `<div class="row" style="justify-content:space-between"><h1 style="margin:0">Asteria</h1>${viewSeg()}</div><p class="muted" style="margin:4px 0 12px">Tap a region to see its map and the places the party knows there.</p><div id="mbody"></div>`}
+async function afterMapParty(){wireSeg();if(!PP)PP=await getJSON('data/places_party.json');const R=PP.regions;
+  $('#mbody').innerHTML=`<div class="world"><img src="Asteria_World.jpg" alt="The world map of Asteria">${RG.regions.map(r=>`<a class="pin${R[r.id]?.seen==='Visited'?' vis':''}" href="#region-${r.id}" style="left:${PINS[r.id][0]}%;top:${PINS[r.id][1]}%"><i></i>${esc(r.name)}</a>`).join('')}</div>
+   <div class="sec"><h2>Where the party is now</h2><div class="grid"><a class="tile" href="#place-1" style="border:2px solid var(--acc)"><b>True Tartarus</b><span>${mapSeen('Visited')} A hidden realm, off the world map. ${PP.other[1].places.length} known places.</span></a></div></div>
+   <div class="sec"><h2>Regions</h2><div class="grid">${RG.regions.map(r=>{const p=R[r.id];return `<a class="tile" href="#region-${r.id}"><b>${esc(r.name)}</b><span>${mapSeen(p.seen)} ${p.places.length?`${p.places.length} known`:'None known yet'}${p.rumours&&p.rumours.length?` · ${p.rumours.length} rumours`:''}${p.hidden?` · ${p.hidden} to discover`:''}</span></a>`}).join('')}</div></div>
+   <div class="sec"><h2>Off the map</h2><div class="grid">${PP.other.map((o,i)=>i===1?'':`<a class="tile" href="#place-${i}"><b>${esc(o.name)}</b><span>${mapSeen(o.seen)} ${o.places.length} known places</span></a>`).join('')}</div></div>`}
+function mapPlacesHtml(name,seen,desc,places,img,jp,rum,hidden){rum=rum||[];const link=loreLinker(null);const qs=jp?JN.quests.filter(q=>q.place===jp&&q.cat!=='done'):[];
+  return `<div class="crumbs"><a href="#map">Asteria</a></div><div class="row" style="justify-content:space-between"><h1 style="margin:0">${esc(name)}</h1>${viewSeg()}</div>
+   <p style="margin:4px 0 12px">${mapSeen(seen)} ${desc?link(desc):''}</p>
+   ${img?`<div class="sec world mrw"><img src="${img}" alt="Map of ${esc(name)}" onerror="this.parentNode.remove()">${places.map(([n,t,b,x,y],i)=>x==null?'':`<button type="button" class="mrum mknown${x>78?' r':x<14?' l':''}" data-kn="${i}" style="left:${x}%;top:${y}%"><i>✓</i>${esc(n)}</button>`).join('')}${rum.map(([n,t,x,y],i)=>`<button type="button" class="mrum${x>78?' r':x<14?' l':''}" data-rum="${i}" style="left:${x}%;top:${y}%"><i>?</i>${esc(n)}</button>`).join('')}</div>`:''}
+   ${rum.length||hidden?`<div class="mleg"><span><i class="k"></i>Known</span>${rum.length?`<span><i class="r">?</i>Rumour</span>`:''}${hidden?`<span class="mhid">${hidden} more ${hidden===1?'place':'places'} to discover</span>`:''}</div>`:''}
+   <div class="sec"><h2>Places the party knows</h2>${places.length?`<div class="card"><ul class="mpl">${places.map(([n,t,b])=>`<li><b>${esc(n)}</b><span>${link(t)}</span>${b!=null?`<button type="button" class="qbeat" data-jb="${b}">${esc(PL.beats[b].t)}</button>`:''}</li>`).join('')}</ul></div>`:'<p class="muted">None yet. Keep playing to discover places here.</p>'}</div>
+   ${rum.length?`<div class="sec"><h2>Rumours</h2><div class="card"><ul class="mpl">${rum.map(([n,t])=>`<li><b><span class="mrq">?</span> ${esc(n)}</b><span>${esc(t)}</span></li>`).join('')}</ul></div></div>`:''}
+   ${qs.length?`<div class="sec"><h2>Quests here</h2><div class="chips">${qs.map(q=>`<a class="chip" href="#journal-${q.id}">${esc(q.title)}</a>`).join('')}</div></div>`:''}`}
+async function afterPlaceParty(kind,id){if(!PP)PP=await getJSON('data/places_party.json');if(!JN)JN=await getJSON('data/journal.json');if(!PL)PL=await getJSON('data/plots.json');
+  let h;if(kind==='region'){const r=RG.regions.find(x=>x.id===id),p=PP.regions[id];h=mapPlacesHtml(r.name,p.seen,p.desc,p.places,r.map,JPLACE[id],p.rumours,p.hidden)}
+  else{const o=PP.other[+id];h=mapPlacesHtml(o.name,o.seen,o.desc,o.places,null,JPLACE[id])+(id==='1'&&VIEW==='dm'?'':'')}
+  const rum=kind==='region'?(PP.regions[id].rumours||[]):[];const box=$('#app');box.innerHTML=h;wireSeg();const kn=kind==='region'?PP.regions[id].places:[];box.onclick=e=>{const k=e.target.closest('[data-kn]');if(k){e.stopPropagation();const [n,t,b]=kn[+k.dataset.kn];popOpen(`<p class="small muted" style="margin:0">Known place</p><h3 style="margin:2px 0 6px">${esc(n)}</h3><p style="margin:0 0 8px">${loreLinker(null)(t)}</p>${b!=null?`<p class="small" style="margin:0">First seen in ${jBeat(b)}</p>`:''}`,k.getBoundingClientRect());return}const r=e.target.closest('[data-rum]');if(r){e.stopPropagation();const [n,t]=rum[+r.dataset.rum];popOpen(`<p class="small muted" style="margin:0">Rumour</p><h3 style="margin:2px 0 6px">${esc(n)}</h3><p style="margin:0 0 8px">${esc(t)}</p><p class="small muted" style="margin:0">No one in the party has been here yet.</p>`,r.getBoundingClientRect());return}const b=e.target.closest('[data-jb]');if(b){e.stopPropagation();popOpen(beatHtml(PL.beats[+b.dataset.jb],false)+`<a class="small" href="#plots">Open in Plots ›</a>`,b.getBoundingClientRect())}}}
+
+const HERO={esme:['Esme Grants','Cleric of ungodly stars'],kaelen:['Kaelen Sunshadow','The Fallen Monk'],
+ fern:['Fern Cataria','Sage of Growth and Decay'],sunshine:['Sunshine','Dragon Barbarian of the people'],brutus:['Brutus','High General Bard']};
+function viewHeroStory(pc){return `<div class="row" style="justify-content:flex-end;margin-bottom:10px">${viewSeg()}</div><div id="hstory"><p class="muted">Loading…</p></div>`}
+async function afterHeroStory(pc){wireSeg();if(!JN)JN=await getJSON('data/journal.json');if(!PL)PL=await getJSON('data/plots.json');await bLoad();
+  const [name,cls]=HERO[pc],q=jq(pc),link=loreLinker(null);const N=id=>B.N[id]?B.N[id].name:id;const other=l=>l.a===pc?l.b:l.a;
+  const bonds=B.links.filter(l=>l.side==='Party'&&(l.a===pc||l.b===pc)&&l.cat!=='plot');
+  const close=[...bonds.filter(l=>l.cat==='family'),...bonds.filter(l=>l.cat==='party'),...bonds.filter(l=>!['family','party'].includes(l.cat))].slice(0,6);
+  const open=q.obj.filter(o=>!o.done);const role=open[0];
+  
+  const mine=PL.beats.filter(b=>b.pcs.includes(pc));let tl='';
+  PL.acts.forEach((a,i)=>{const bs=mine.filter(b=>b.act===i);if(!bs.length)return;const own=bs.filter(b=>b.pcs.length<PCS.length),shared=bs.filter(b=>b.pcs.length>=PCS.length);
+   tl+=`<li class="hsCh">${esc(a)}</li>`+own.map(b=>`<li class="hsB"><button type="button" class="jlb hsBt" data-jb="${b.id}">${esc(b.t)}</button><span>${link(b.text)}</span></li>`).join('')+
+    (shared.length?`<li class="hsB hsShared"><span class="small muted">With the party:</span> ${shared.map(b=>`<button type="button" class="qbeat" data-jb="${b.id}">${esc(b.t)}</button>`).join(' ')}</li>`:'')});
+  $('#hstory').innerHTML=`<div class="hsBan"><img src="${pc}.webp" alt="${esc(name)}, then and now"><div class="hsBanT"><p class="small" style="margin:0;opacity:.85">${esc(cls)}</p><h1 style="margin:0;font-size:34px;color:#fff">${esc(name)}</h1><p style="margin:4px 0 0"><b>Role:</b> ${esc(role.t)}</p></div></div>
+   <div class="hsBgrid"><div><h4>${esc(name.split(' ')[0])}’s story, chapter by chapter</h4><ol class="hsTl">${tl}</ol></div>
+   <aside><div class="hsBox"><h4 style="margin-top:0">Personal quest</h4><p class="small" style="margin:0 0 6px"><b>${esc(q.title)}</b></p><ul class="qobj">${open.slice(1,5).map(o=>`<li>${esc(o.t)}</li>`).join('')}</ul><a class="small" href="#journal-${pc}">Open in the journal ›</a></div>
+    <div class="hsBox"><h4 style="margin-top:0">Closest bonds</h4><div class="hbs">${close.map(l=>`<a class="hb" href="#bonds-${pc}" title="${esc(l.text)}"><b>${esc(N(other(l)))}</b><span>${esc(l.text)}</span></a>`).join('')}</div><a class="small" href="#bonds-${pc}">Open in Bonds ›</a></div></aside></div>`;
+  $('#hstory').onclick=e=>{const b=e.target.closest('[data-jb]');if(b){e.stopPropagation();popOpen(beatHtml(PL.beats[+b.dataset.jb],true)+`<a class="small" href="#plots">Open in Plots ›</a>`,b.getBoundingClientRect())}}}
+
+const HP={esme:{cls:'Cleric · once of Apollo, now of Artemis',story:'Esme left Sun’s Homage to find the relics and make her family proud. In the Underworld she found her brother Darius’s arm, learned that Mallory is her mother, and watched a veiled woman win her sister Nyxara at auction. In the fracture she chose Artemis over Apollo and came back with Lyra. Now, in True Tartarus, she has found the true Darius, and learned there are other versions of her family.'}};
+async function viewHeroProtoAfter(){if(!JN)JN=await getJSON('data/journal.json');if(!PL)PL=await getJSON('data/plots.json');await bLoad();
+  const pc='esme',h=HP[pc],q=jq(pc),link=loreLinker(null);const N=id=>B.N[id]?B.N[id].name:id;
+  const bonds=B.links.filter(l=>l.side==='Party'&&(l.a===pc||l.b===pc)&&l.cat!=='plot');const fam=bonds.filter(l=>l.cat==='family'),oth=bonds.filter(l=>l.cat!=='family');
+  const other=l=>l.a===pc?l.b:l.a;
+  const bondChips=ls=>ls.map(l=>`<a class="hb" href="#bonds-${pc}" title="${esc(l.text)}"><b>${esc(N(other(l)))}</b><span>${esc(l.text)}</span></a>`).join('');
+  const open=q.obj.filter(o=>!o.done);const role=open[0];
+  const codex=['darius','nyxara','carlin','mallory','beatrice','lyra','artemis','apollo','acolytes'].filter(i=>LO.entries[i]);
+  const beats=PL.beats.filter(b=>b.pcs.includes(pc));
+  const A=`<div class="hsA"><div class="hsP"><img src="${pc}.webp" alt="Esme, then and now"><p class="small muted" style="margin:6px 0 0;text-align:center">Then · Now</p></div>
+   <div class="hsR"><p class="small muted" style="margin:0">${esc(h.cls)}</p><h2 style="margin:0 0 10px;font-size:32px">Esme Grants</h2>
+    <div class="hsRole"><span class="small muted">Role</span><b>${esc(role.t)}</b></div>
+    <h4>Story so far</h4><p style="margin:0">${link(h.story)}</p>
+    <h4>Personal quest <a class="small" href="#journal-${pc}" style="font-weight:400">· open in the journal ›</a></h4><ul class="qobj">${open.slice(1,4).map(o=>`<li>${esc(o.t)}${o.lead?`<span class="jlead">${link(o.lead)}</span>`:''}</li>`).join('')}</ul>
+    <h4>Family</h4><div class="hbs">${bondChips(fam)}</div><h4>Allies and others</h4><div class="hbs">${bondChips(oth)}</div>
+    <h4>In the Codex</h4><div class="chips">${codex.map(i=>`<a class="chip" href="#e-${i}">${esc(LO.entries[i].name)}</a>`).join('')}</div></div></div>`;
+  let last=-1;const tl=beats.map(b=>{const hd=b.act!==last?`<li class="hsCh">${esc(PL.acts[b.act])}</li>`:'';last=b.act;return hd+`<li class="hsB"><b>${esc(b.t)}</b><span>${link(b.text)}</span></li>`}).join('');
+  const Bv=`<div class="hsBan"><img src="${pc}.webp" alt="Esme, then and now"><div class="hsBanT"><p class="small" style="margin:0;opacity:.85">${esc(h.cls)}</p><h2 style="margin:0;font-size:34px">Esme Grants</h2><p style="margin:4px 0 0"><b>Role:</b> ${esc(role.t)}</p></div></div>
+   <div class="hsBgrid"><div><h4>Her story, chapter by chapter</h4><ol class="hsTl">${tl}</ol></div>
+   <aside><div class="hsBox"><h4 style="margin-top:0">Personal quest</h4><ul class="qobj">${open.slice(1,4).map(o=>`<li>${esc(o.t)}</li>`).join('')}</ul><a class="small" href="#journal-${pc}">Open in the journal ›</a></div>
+    <div class="hsBox"><h4 style="margin-top:0">Closest bonds</h4><div class="hbs">${bondChips(fam.slice(0,5))}</div><a class="small" href="#bonds-${pc}">Open in Bonds ›</a></div></aside></div>`;
+  $('#hpA').innerHTML=A;$('#hpB').innerHTML=Bv}
+function viewHeroProto(){return `<h1 style="margin:0">Hero: two layouts to compare</h1><p class="muted" style="margin:4px 0 14px">Esme only, in the party’s voice. Everything comes from the journal, Bonds, Plots and the Codex, so it stays in step with them.</p>
+  <section class="card pp"><h3>A · Character sheet</h3><p class="small muted">Like a BG3 character screen: portrait beside who she is, her role, a short story so far, her quest, and her people.</p><div id="hpA"></div></section>
+  <section class="card pp" style="margin-top:18px"><h3>B · Story first</h3><p class="small muted">A banner portrait, then her story told moment by moment from Plots, with her quest and closest bonds beside it.</p><div id="hpB"></div></section>`}
+
+const QP={
+ main:[['The Nine Muse Relics',1],['Calanthia’s business',1],['Cataria Lab',0],['The Metanoi',1],['What happened to Athena?',0],['Polyphena, Chaos and the Fates',1]],
+ personal:[['Esme: Darius and the Mask',1,'esme'],['Kaelen: Leanne and the Circlet',1,'kaelen'],['Fern: Psilo and the god in her blood',1,'fern'],['Brutus: Tanya and General Frost',0,'brutus'],['Sunshine: Athena and the lost years',1,'sunshine']],
+ side:{'True Tartarus':[['The wedding of Themis and Delian',1],['Leave True Tartarus',1],['Find the remaining Titans',0],['“Find us”: the Mini Kallaxes',0],['The Nexus Tree fracture',0],['Who governs True Tartarus?',0]],
+  'The Underworld':[['Orpheus and Eurydice’s curse',0],['Darius’s scattered remains',0],['The auction lots',0],['Prison loose ends',0]],
+  'Eternia':[['Foxglove Centre loose threads',0]],'Lanthis':[['The stolen Nexus Tree sapling',0]],'Elsewhere':[['Gaia’s Opal',0],['“Bring us our blood”',0],['Forgotten items',0]]},
+ done:[['Back from the Chaos Void'],['Bring Frosty back']]};
+const QOLD={'Campaign threads':QP.main,'Player stories':QP.personal,'Regional investigations':[...QP.side['The Underworld'],...QP.side.Eternia,...QP.side.Lanthis,...QP.side.Elsewhere.slice(0,2)],'True Tartarus':QP.side['True Tartarus'],'Field inventory':[QP.side.Elsewhere[2]]};
+function qpRow(t,isNew,pc){return `<li${t==='The Nine Muse Relics'?' class="on"':''}>${pc?`<i class="qdot" style="background:${PCC[pc]}"></i>`:''}<span>${esc(t)}</span>${isNew?'<em class="qnew" title="Updated last session">new</em>':''}</li>`}
+function viewQuestsProto(){
+ const A=`<div class="qj"><h4>Main quests</h4><ul>${QP.main.map(r=>qpRow(...r)).join('')}</ul>
+   <h4>Personal quests</h4><ul>${QP.personal.map(r=>qpRow(...r)).join('')}</ul>
+   <h4>Side quests</h4>${Object.entries(QP.side).map(([p,l])=>`<p class="qplace">${esc(p)}</p><ul>${l.map(r=>qpRow(...r)).join('')}</ul>`).join('')}
+   <details class="qdone"><summary>Completed (${QP.done.length})</summary><ul>${QP.done.map(r=>`<li class="dn"><span>✓ ${esc(r[0])}</span></li>`).join('')}</ul></details></div>`;
+ const B=`<div class="qj">${Object.entries(QOLD).map(([g,l])=>`<h4>${esc(g)}</h4><ul>${l.map(r=>qpRow(...r)).join('')}</ul>`).join('')}</div>`;
+ const head=`<p class="small muted" style="margin:0">Main quest · began in “The wreck”</p><h3 style="margin:2px 0 6px">The Nine Muse Relics</h3><p style="margin:0 0 10px">Nine relics hold pieces of the Muses’ power. Find them, learn what each one does, and what it costs to use.</p>`;
+ const links=`<div class="qlinks"><p class="small muted">Connected quests</p><div class="chips"><span class="chip">The Metanoi</span><span class="chip">Esme: Darius and the Mask</span><span class="chip">Polyphena, Chaos and the Fates</span></div>
+   <p class="small muted">Mystery</p><div class="chips"><span class="chip">? What is the Evermoving?</span></div></div>`;
+ const PA=`<div class="qd">${head}<h4>Objectives</h4><ul class="qobj">
+   <li class="dn">Rebuild the Lyre of Echoes from Frosty’s shards <a class="qbeat" href="#plots">The wreck</a></li>
+   <li class="dn">Learn the names of all nine relics <a class="qbeat" href="#plots">Nine relics</a></li>
+   <li class="dn">Learn who the Mask of Tragedies answers to <a class="qbeat" href="#plots">Cataria Lab</a></li>
+   <li>Find who holds the Thunder Pebble</li><li>Follow the trail to the Scale of Winds</li><li>Learn whether Frosty still has the Fedora of Facets</li><li>Find out what the Evermoving is</li></ul>
+   <h4>Journal</h4><ol class="qlog">
+   <li><b>The wreck</b> We washed ashore holding the Lyre of Echoes, rebuilt from five shards someone had mailed out. An Oracle told us the relics control time.</li>
+   <li><b>The Underworld</b> We learned the names of all nine relics. The ninth is known only as the Evermoving.</li>
+   <li><b>Eternia and the lab</b> The Mask of Tragedies burned Fern, but it answers to Esme.</li></ol>${links}</div>`;
+ const PB=`<div class="qd">${head}<div class="qstage"><span>Underway</span><span class="mbar" style="width:140px"><i style="width:50%"></i></span></div>
+   <section class="tier"><p class="small muted">I · The wreck</p><p>We washed ashore holding the Lyre of Echoes, rebuilt from five shards someone had mailed out. An Oracle told us the relics control time.</p></section>
+   <section class="tier"><p class="small muted">II · The Underworld and Eternia</p><p>We learned the names of all nine relics; the ninth is known only as the Evermoving. The Mask of Tragedies answers to Esme.</p></section>
+   <section class="tier locked"><p class="small muted">III · ?</p><p>Keep playing to unlock.</p></section>${links}</div>`;
+ return `<div class="crumbs"><a href="#quests">Quests</a></div><h1 style="margin:0">Quests: two choices to compare</h1>
+  <p class="muted" style="margin:4px 0 14px">Draft titles and text in the party’s voice, for layout only. The highlighted quest in each list is the one opened below.</p>
+  <h2 style="margin:6px 0 8px">1 · How quests are grouped</h2>
+  <div class="pgrid"><section class="card pp"><h3>A · Baldur’s Gate 3 style</h3><p class="small muted">Main, personal (one per hero, in their colour), side quests by place, completed folded away.</p>${A}</section>
+  <section class="card pp"><h3>B · Current groups</h3><p class="small muted">The tracker’s groups: campaign threads, player stories, regional investigations, True Tartarus, field inventory.</p>${B}</section></div>
+  <h2 style="margin:22px 0 8px">2 · How a quest shows progress</h2>
+  <div class="pgrid"><section class="card pp"><h3>A · Ticked objectives</h3><p class="small muted">Done objectives ticked, with the Plots moment where it happened. Current ones open. Future ones stay hidden, so nothing reveals how much is left.</p>${PA}</section>
+  <section class="card pp"><h3>B · Vague stage, like the Codex</h3><p class="small muted">You set a stage per quest. The story unlocks in tiers; the next tier says “Keep playing to unlock”.</p>${PB}</section></div>`}
+
+function viewPlotsProto(){return `<div class="row" style="justify-content:space-between"><h1 style="margin:0">Plots: four prototypes</h1>${viewSeg()}</div>
+  <p class="muted" style="margin:4px 0 12px">Same 53 moments, four ways to read them. Tap any stop, cell or card to read the moment. Back to <a href="#plots">the main Plots view</a>.</p>
+  <h2 style="margin:10px 0 8px">Characters</h2>
+  <div class="pgrid"><section class="card pp"><h3>B · Vertical metro</h3><p class="small muted">Time runs down. Each character is a line; a grey bar joins characters who share a moment.</p><div class="pbox" id="pB"></div></section>
+  <section class="card pp"><h3>C · Storyline</h3><p class="small muted">Lines draw together when characters are in the same moment and drift apart when they're not.</p><div class="pbox" id="pC"></div></section></div>
+  <h2 style="margin:22px 0 8px">Story threads</h2>
+  <div class="pgrid"><section class="card pp"><h3>A · Chapters on one screen</h3><p class="small muted">Each row is a thread; each column a chapter. A bigger stop means more moments. Tap one to read them.</p><div id="pA"></div></section>
+  <section class="card pp"><h3>D · Thread cards</h3><p class="small muted">One card per thread, with how many other threads it crosses. Tap a card to open its moments.</p><div id="pD"></div></section></div>
+  <div id="pdet" class="card pdet"><p class="muted" style="margin:0">Tap a moment in any prototype.</p></div>`}
+async function afterPlotsProto(){if(!PL)PL=await getJSON('data/plots.json');wireSeg();protoB();protoC();protoA();protoD();
+  document.querySelector('.pgrid').parentElement.addEventListener('click',e=>{const t=e.target.closest('[data-b]');if(t){protoShow([+t.dataset.b]);return}const c=e.target.closest('[data-cell]');if(c){protoShow(c.dataset.cell.split(',').map(Number),c.dataset.title)}})}
+function protoShow(ids,title){const link=loreLinker(null);const bs=ids.map(i=>PL.beats[i]);
+  $('#pdet').innerHTML=`<button type="button" class="chip" style="float:right" onclick="this.parentElement.innerHTML='<p class=muted style=margin:0>Tap a moment in any prototype.</p>'">Close</button>`+(title?`<h2 style="margin:0 0 8px">${esc(title)}</h2>`:'')+bs.map(b=>`<div style="margin:0 0 10px"><p class="small muted" style="margin:0">${esc(PL.acts[b.act])} · ${b.pcs.map(p=>PCN[p]).join(', ')}</p><h3 style="margin:2px 0 4px">${esc(b.t)}</h3><p style="margin:0">${link(b.text)}</p></div>`).join('');
+  $('#pdet').scrollIntoView({block:'nearest',behavior:'smooth'})}
+const PCLIST=()=>PCS.map(p=>p[0]);
+function actBands(rows,RH,W,top){let h='',last=-1;rows.forEach((b,i)=>{if(b.act!==last){h+=`<text class="pact" x="6" y="${top+i*RH+4}">${esc(PL.acts[b.act])}</text><line x1="0" x2="${W}" y1="${top+i*RH-12}" y2="${top+i*RH-12}" stroke="#2a2a4422"/>`;last=b.act}});return h}
+
+function protoB(){const pcs=PCLIST(),LW=26,X0=24,RH=34,W=440;const rows=[];let lastAct=-1,y=30;const ys=[];
+  PL.beats.forEach((b,i)=>{if(b.act!==lastAct){y+=24;lastAct=b.act;rows.push({act:b.act,y:y-6})}ys[i]=y;y+=RH});
+  const H=y+10;const x=p=>X0+pcs.indexOf(p)*LW;let h='';
+  pcs.forEach(p=>{const mine=PL.beats.filter(b=>b.pcs.includes(p));h+=`<line x1="${x(p)}" x2="${x(p)}" y1="${ys[mine[0].id]}" y2="${ys[mine.at(-1).id]}" stroke="${PCC[p]}" stroke-width="5" stroke-linecap="round"/><line x1="${x(p)}" x2="${x(p)}" y1="${ys[mine.at(-1).id]}" y2="${H-4}" stroke="${PCC[p]}" stroke-width="3" stroke-dasharray="2 6"/>`});
+  PL.beats.forEach((b,i)=>{const on=pcs.filter(p=>b.pcs.includes(p));if(on.length>1)h+=`<line x1="${x(on[0])}" x2="${x(on.at(-1))}" y1="${ys[i]}" y2="${ys[i]}" stroke="#2a2a4440" stroke-width="7" stroke-linecap="round"/>`;
+   on.forEach(p=>h+=`<circle cx="${x(p)}" cy="${ys[i]}" r="${on.length>1?6:5.5}" fill="${on.length>1?'#fff':PCC[p]}" stroke="${PCC[p]}" stroke-width="3"/>`);
+   h+=`<g data-b="${i}" style="cursor:pointer"><rect x="${X0-12}" y="${ys[i]-14}" width="${W-X0}" height="28" fill="transparent"/><text class="pbl" x="${X0+pcs.length*LW+4}" y="${ys[i]+4}">${esc(b.t)}</text></g>`});
+  rows.forEach(r=>{h+=`<text class="pact ph" x="${X0+pcs.length*LW+4}" y="${r.y-4}">${esc(PL.acts[r.act]).toUpperCase()}</text>`});
+  const key=`<div class="pkey">${pcs.map(p=>`<span><i style="background:${PCC[p]}"></i>${PCN[p]}</span>`).join('')}</div>`;
+  $('#pB').innerHTML=key+`<svg viewBox="0 0 ${W} ${H}" width="100%">${h}</svg>`}
+
+function protoC(){const pcs=PCLIST(),W=440,RH=34,home={},SP=13;const n=pcs.length;pcs.forEach((p,i)=>home[p]=40+i*((200-40)/(n-1)));
+  const cx=150;let y=30,lastAct=-1;const ys=[],pos=[];const rows=[];
+  PL.beats.forEach((b,i)=>{if(b.act!==lastAct){y+=24;lastAct=b.act;rows.push({act:b.act,y:y-6})}ys[i]=y;y+=RH;
+   const on=pcs.filter(p=>b.pcs.includes(p));const P={};const mid=on.length?cx-((on.length-1)*SP)/2:cx;on.forEach((p,k)=>P[p]=mid+k*SP);
+   pcs.forEach(p=>{if(P[p]===undefined)P[p]=home[p]<cx?Math.min(home[p],mid-28-(on.length?0:0)):Math.max(home[p]+60,mid+on.length*SP+28)});pos[i]=P});
+  const H=y+10;let h='';
+  pcs.forEach(p=>{let d='';PL.beats.forEach((b,i)=>{const X=pos[i][p],Y=ys[i];if(!i)d=`M${X} ${Y}`;else{const pX=pos[i-1][p],pY=ys[i-1];const my=(pY+Y)/2;d+=` C${pX} ${my} ${X} ${my} ${X} ${Y}`}});
+   h+=`<path d="${d}" fill="none" stroke="${PCC[p]}" stroke-width="4" stroke-linecap="round" opacity=".9"/>`});
+  PL.beats.forEach((b,i)=>{const on=pcs.filter(p=>b.pcs.includes(p));if(on.length){const xs=on.map(p=>pos[i][p]);h+=`<rect x="${Math.min(...xs)-8}" y="${ys[i]-8}" width="${Math.max(...xs)-Math.min(...xs)+16}" height="16" rx="8" fill="#ffffffcc" stroke="#2a2a4440"/>`;on.forEach(p=>h+=`<circle cx="${pos[i][p]}" cy="${ys[i]}" r="4.5" fill="${PCC[p]}"/>`)}
+   h+=`<g data-b="${i}" style="cursor:pointer"><rect x="0" y="${ys[i]-14}" width="${W}" height="28" fill="transparent"/><text class="pbl" x="300" y="${ys[i]+4}">${esc(b.t)}</text></g>`});
+  rows.forEach(r=>{h+=`<text class="pact ph" x="300" y="${r.y-4}">${esc(PL.acts[r.act]).toUpperCase()}</text>`});
+  const key=`<div class="pkey">${pcs.map(p=>`<span><i style="background:${PCC[p]}"></i>${PCN[p]}</span>`).join('')}</div>`;
+  $('#pC').innerHTML=key+`<svg viewBox="0 0 ${W} ${H}" width="100%">${h}</svg>`}
+
+function protoA(){const th=PL.threads.map((t,i)=>({...t,col:PCOL[i%PCOL.length]}));const na=PL.acts.length;
+  let h=`<div class="agrid" style="grid-template-columns:minmax(110px,1.4fr) repeat(${na},minmax(0,1fr))"><span></span>${PL.acts.map(a=>`<span class="ah">${esc(a)}</span>`).join('')}`;
+  for(const t of th){const ids=a=>PL.beats.filter(b=>b.act===a&&b.threads.includes(t.id)).map(b=>b.id);const any=[...Array(na).keys()].filter(a=>ids(a).length);const first=any[0],last=any.at(-1);
+   h+=`<span class="an" title="${esc(t.desc)}"><i style="background:${t.col}"></i>${esc(t.title)}</span>`;
+   for(let a=0;a<na;a++){const l=ids(a);const inLine=a>=first&&a<=last;h+=`<span class="ac">${inLine?`<b class="ar" style="background:${t.col}${a===first?';left:50%':''}${a===last?';right:50%':''}"></b>`:''}${a>last?`<b class="ar tail" style="border-color:${t.col}"></b>`:''}${l.length?`<button type="button" data-cell="${l.join(',')}" data-title="${esc(t.title)} · ${esc(PL.acts[a])}" style="--c:${t.col};--s:${12+Math.min(l.length,4)*5}px" aria-label="${l.length} moments">${l.length}</button>`:''}</span>`}}
+  $('#pA').innerHTML=h+`</div>`}
+
+function protoD(){const th=PL.threads.map((t,i)=>({...t,col:PCOL[i%PCOL.length]}));
+  $('#pD').innerHTML=th.map(t=>{const mine=PL.beats.filter(b=>b.threads.includes(t.id));const crosses=new Set(mine.flatMap(b=>b.threads).filter(x=>x!==t.id));
+   return `<details class="tcard" style="--c:${t.col}"><summary><b>${esc(t.title)}</b><span class="small muted">${mine.length} moments · crosses ${crosses.size} other threads</span><span class="mini">${mine.map(b=>`<i title="${esc(b.t)}"></i>`).join('')}</span></summary>
+    <ol class="tlist">${mine.map(b=>`<li data-b="${b.id}"><span class="small muted">${esc(PL.acts[b.act])}</span> <b>${esc(b.t)}</b></li>`).join('')}</ol>
+    <p class="small muted" style="margin:6px 0 0">Crosses: ${[...crosses].map(x=>esc(W.tags[x].title)).join(' · ')}</p></details>`}).join('')}
+function viewTimeline(id){const t=TL.find(x=>x.id===id);if(!t)return'<p>Not found.</p>';
+  return `<div class="crumbs"><a href="#plots">Plots</a></div><section class="card"><h1>${esc(PCN[id]?PCN[id]+'’s story so far':t.title)}</h1><p class="muted" style="margin:0">${esc(t.intro)}</p><div class="chips" style="margin-top:10px"><a class="chip" href="#d-${t.id}">Full dossier</a></div></section>
+  <div class="tl">${t.rows.map(r=>`<div class="ev"><div class="card"><div class="when">${esc(r.when)}</div><div class="prose clamp">${r.html}</div><button class="more" type="button">More</button>${r.extra.filter(Boolean).length?`<div class="small muted">${esc(r.extra.filter(Boolean).join(' · '))}</div>`:''}</div></div>`).join('')}</div>`}
+function afterTimeline(){document.querySelectorAll('.tl .ev').forEach(ev=>{const p=ev.querySelector('.prose'),b=ev.querySelector('.more');if(p.scrollHeight<=p.clientHeight+4)b.remove();else b.addEventListener('click',()=>{p.classList.toggle('clamp');b.textContent=p.classList.contains('clamp')?'More':'Less'})})}
+function viewThread(id){const t=W.tags[id];if(!t)return'<p>Not found.</p>';
+  const keys=[...new Set(t.refs.map(secKey).filter(Boolean))];const rs=W.relationships.filter(r=>(r.tags||[]).includes(id));
+  const ents=[...new Set(rs.flatMap(r=>[r.subject,r.target]))];
+  const qs=t.refs.filter(r=>r.startsWith('atlas#quest/')).map(r=>r.split('/')[1]).filter(x=>Q.quests[x]);
+  return `<div class="crumbs"><a href="#plots">Plots</a> · Story thread</div><section class="card"><h1>${esc(t.title)}</h1><p class="prose" style="margin:0">${esc(t.description)}</p></section>
+  ${ents.length?`<div class="sec"><h2>Who is caught up in it</h2><div class="chips">${ents.map(eLink).join('')}</div></div>`:''}
+  ${qs.length?`<div class="sec"><h2>Quests</h2><div class="chips">${qs.map(x=>`<a class="chip" href="#q-${x}">${esc(Q.quests[x].title)}</a>`).join('')}</div></div>`:''}
+  <div class="sec"><h2>The story, page by page</h2>${keys.map((k,i)=>page(k,i===0,true)).join('')}</div>
+  ${rs.length?`<div class="sec"><h2>Connections in this thread</h2><div class="card"><ul class="list">${rs.map(r=>relLine(r)).join('')}</ul></div></div>`:''}`}
+
+
+let qFilter='all';
+function viewQuests(pc){if(PCN[pc])qFilter=pc;else if(pc==='all')qFilter='all';
+  const groups=Q.groups;const match=q=>qFilter==='all'||q.family===PCN[qFilter]||new RegExp('\\b'+PCN[qFilter]+'\\b').test(q.pcs||'')||/^All/.test(q.pcs||'');
+  const node=(id,depth)=>{const q=Q.quests[id];if(!q)return'';const kids=(q.children||[]).map(c=>node(c,depth+1)).join('');const show=match(q)||kids;if(!show)return'';
+   return `<li style="margin-left:${depth?14:0}px"><a href="#q-${id}" style="text-decoration:none;color:inherit"><span class="st ${qStatusClass(q.status)}">${esc(q.status)}</span> <b>${esc(q.title)}</b></a>${q.goal?`<span class="n">${esc(q.goal)}</span>`:''}${kids?`<ul class="list" style="margin-top:6px">${kids}</ul>`:''}</li>`};
+  return `<div class="crumbs"><a href="#quests">Journal</a></div><h1>DM quest tracker</h1><p class="muted">${Object.keys(Q.quests).length} quests, grouped as the campaign tracks them. Checkpoint: ${esc(Q.checkpoint)}.</p>
+  <div class="chips"><a class="chip${qFilter==='all'?' on':''}" href="#quests-all">Everyone</a>${PCS.map(([p,n])=>`<a class="chip${qFilter===p?' on':''}" href="#quests-${p}">${n}</a>`).join('')}</div>
+  <input class="search" id="qq" type="search" placeholder="Search quests" aria-label="Search quests" style="margin-top:10px"><div id="qhits"></div>
+  ${Object.entries(groups).map(([g,v])=>{const body=v.root.map(r=>node(r,0)).join('');return body?`<details class="page"${g==='Saga'||g==='People'||g==='Othrys'?' open':''}><summary><b>${esc(v.label)}</b></summary><div><ul class="list">${body}</ul></div></details>`:''}).join('')}`}
+function viewQuest(id){const q=Q.quests[id];if(!q)return'<p>Not found.</p>';
+  const par=q.parent&&Q.quests[q.parent];const cs=Q.connections.filter(c=>c.from===id||c.to===id);
+  const field=(l,v)=>v?`<div style="margin:8px 0"><div class="small" style="font-weight:800;color:var(--acc2)">${l}</div><div>${md(v)}</div></div>`:'';
+  return `<div class="crumbs"><a href="#quests">Quests</a>${par?` · <a href="#q-${par.id}">${esc(par.title)}</a>`:''}</div>
+  <section class="card" style="border:2px solid var(--gold)"><div class="row" style="justify-content:space-between"><span class="st ${qStatusClass(q.status)}">${esc(q.status)}</span><span class="small muted">${esc(q.family)} · ${esc(q.id)}</span></div>
+   <h1 style="margin-top:8px">${esc(q.title)}</h1>${field('Goal',q.goal)}${field('Situation',q.situation)}${field('Where things stand',q.progress)}${field('What to do next',q.move)}</section>
+  <div class="sec"><div class="card prose">${field('The story so far',q.story)}${field('Recap',q.recap)}${field('Open question',q.open)}</div></div>
+  <div class="sec"><div class="card">${field('Region',q.region)}${field('Characters',q.pcs)}${field('People involved',q.npcs)}${q.aliases.length?field('Also called',q.aliases.join(' · ')):''}</div></div>
+  ${(q.children||[]).length?`<div class="sec"><h2>Steps and side threads</h2><div class="grid">${q.children.filter(c=>Q.quests[c]).map(c=>`<a class="tile" href="#q-${c}"><span class="st ${qStatusClass(Q.quests[c].status)}">${esc(Q.quests[c].status)}</span><b style="margin-top:4px">${esc(Q.quests[c].title)}</b></a>`).join('')}</div></div>`:''}
+  ${cs.length?`<div class="sec"><h2>Linked quests</h2><div class="card"><ul class="list">${cs.map(c=>{const o=c.from===id?c.to:c.from;return `<li><b>${esc(c.verb)}</b> <a href="#q-${o}">${esc(Q.quests[o]?.title||o)}</a><span class="n">${esc(c.why)}</span></li>`}).join('')}</ul></div></div>`:''}`}
+</script>
+
+<style>
+.world{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #2a2a4430}
+.world img{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:5px 11px 5px 6px;border-radius:999px;background:#ffffffeb;color:var(--ink);text-decoration:none;font-weight:800;font-size:13px;box-shadow:0 3px 10px #0004;min-height:32px;white-space:nowrap}
+.pin i{width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px #c2553d44}
+@media(max-width:560px){.pin{font-size:10.5px;padding:3px 7px 3px 4px;min-height:24px}.pin i{width:8px;height:8px}}
+.plate{overflow-x:auto;background:var(--card);border-radius:16px;padding:8px}
+.plate svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.plate .pn{cursor:pointer}.plate .pn rect{fill:#fff;stroke:var(--acc2);stroke-width:1.5}.plate .pn.on rect,.plate .pn:hover rect{stroke:var(--acc);stroke-width:2.6}
+.plate text{fill:var(--ink);font:700 11px 'Alegreya Sans',sans-serif}.plate .el{fill:var(--soft);font-weight:500;font-size:10px}
+</style>
+<script>
+
+const PINS={lanthis:[84,19],promethea:[52,17],olympia:[57,38],eternia:[46,66],fenicia:[15,84],crete:[42,92],'demeters-grave':[80,76],underworld:[18,30]};
+const EXTRA={'Nexus Tree':'lanthis','The Twelve Council':'lanthis','War Foxglove Academy':'lanthis','Foxglove Centre':'eternia','Sunshadow Temple':'crete','Lab 2 / Cataria Lab':'eternia'};
+const TT_ENT={market:'merchant-district',mansion:'othrys',lab:'lab',approach:'wedding'};
+function placeLi(p){return `<li><b>${esc(p['Place or region'])}</b> <span class="st">${esc(p.Status)}</span><span class="n">${esc(p['Description / ruling'])}</span>${p['Open geography or use']?`<span class="n"><b>Still open:</b> ${esc(p['Open geography or use'])}</span>`:''}</li>`}
+function viewMap(){return `<h1>Asteria</h1><p class="muted">Tap a region to open its map, places and field notes. Pins are placed by eye on the world art.</p>
+  <div class="world"><img src="Asteria_World.jpg" alt="The world map of Asteria">${RG.regions.map(r=>`<a class="pin" href="#region-${r.id}" style="left:${PINS[r.id][0]}%;top:${PINS[r.id][1]}%"><i></i>${esc(r.name)}</a>`).join('')}</div>
+  <div class="sec"><a class="tile" href="#tartarus" style="border:2px solid var(--acc)"><b>True Tartarus: where the party is now</b><span>A separate hidden realm, off the world map. Open its route map.</span></a></div>
+  <div class="sec"><h2>Regions</h2><div class="grid">${RG.regions.map(r=>`<a class="tile" href="#region-${r.id}"><b>${esc(r.name)}</b><span>${r.places.length+RG.other_places.filter(p=>EXTRA[p['Place or region']]===r.id).length} places</span></a>`).join('')}</div></div>`}
+function viewRegion(id){const r=RG.regions.find(x=>x.id===id);if(!r)return'<p>Not found.</p>';
+  const extra=[...RG.other_places,...RG.tartarus_places].filter(p=>EXTRA[p['Place or region']]===id);
+  const notes=RG.other_places.filter(p=>p['Place or region']===r.name&&p!==r.head);
+  const nm=r.name.split('’')[0];const qs=Object.values(Q.quests).filter(q=>(q.region||'').includes(nm)).slice(0,16);
+  return `<div class="crumbs"><a href="#map">Asteria</a></div><section class="card"><h1>${esc(r.name)}</h1>${r.head?`<p class="prose" style="margin:0">${esc(r.head['Description / ruling'])}</p>${r.head['Open geography or use']?`<p class="small muted"><b>Still open:</b> ${esc(r.head['Open geography or use'])}</p>`:''}`:''}</section>
+  <div class="sec world"><img src="${r.map}" alt="Map of ${esc(r.name)}" onerror="this.parentNode.innerHTML='<div class=&quot;card muted&quot;>No map art for this region yet.</div>'"></div>
+  <div class="sec"><h2>Places (${r.places.length+extra.length})</h2><div class="card"><ul class="list">${[...r.places,...extra].map(placeLi).join('')||'<li class="muted">The place register lists none yet; see the field notes below.</li>'}</ul></div></div>
+  ${notes.length?`<div class="sec"><h2>More notes on ${esc(r.name)}</h2><div class="card"><ul class="list">${notes.map(placeLi).join('')}</ul></div></div>`:''}
+  ${qs.length?`<div class="sec"><h2>Quests here</h2><div class="chips">${qs.map(q=>`<a class="chip" href="#q-${q.id}">${esc(q.title)}</a>`).join('')}</div></div>`:''}
+  ${r.binder?`<div class="sec"><details class="page"><summary><span><b>Field notes: the ${esc(r.name)} binder</b><span class="small muted" style="display:block">Older wording here gives way to your rulings.</span></span></summary><div class="prose">${r.binder}</div></details></div>`:''}`}
+function viewTartarus(){return `<div class="crumbs"><a href="#map">Asteria</a></div><section class="card"><h1>True Tartarus</h1><p class="prose" style="margin:0">A separate hidden realm, where the party is now. There is no map art yet, so these are route maps: what connects to what, not distances. Tap a stop.</p></section>
+  ${T.figures.map((f,i)=>`<div class="sec"><h2>${esc(f.title)}</h2><div class="plate"><svg id="plate${i}"></svg></div></div>`).join('')}
+  <div id="ttp" class="card muted">Tap a stop on either route map.</div>
+  <div class="sec"><h2>Every leg of the journey</h2><div class="card"><ul class="list">${Object.values(T.routes).map(r=>`<li><b>${esc(r.id.toUpperCase())} · ${esc(r.leg)}</b> <span class="st ${stc(r.status)}">${esc(r.status)}</span><div class="prose small">${r.what.replace(/<\/?td>/g,'')}</div>${r.open?`<span class="n"><b>Open:</b> ${esc(r.open)}</span>`:''}</li>`).join('')}</ul></div></div>
+  <div class="sec"><h2>Places</h2><div class="card"><ul class="list">${RG.tartarus_places.filter(p=>!EXTRA[p['Place or region']]).map(placeLi).join('')}</ul></div></div>
+  <div class="sec"><h2>The field guide</h2>${W.documents['tartarus-guide'].sections.map(s=>page('tartarus-guide#'+s,false)).join('')}</div>`}
+function afterTartarus(){T.figures.forEach((f,i)=>{const s=$('#plate'+i);if(!s)return;const xs=f.nodes.map(n=>n.x),ys=f.nodes.map(n=>n.y);const x0=Math.min(...xs)-110,x1=Math.max(...xs)+110,y0=Math.min(...ys)-34,y1=Math.max(...ys)+34;
+  s.setAttribute('viewBox',`${x0} ${y0} ${x1-x0} ${y1-y0}`);s.setAttribute('width',x1-x0);const N=Object.fromEntries(f.nodes.map(n=>[n.key,n]));
+  const box=n=>[Math.max(...n.label.map(t=>t.length))*6.4+18,n.label.length*13+12];
+  let h=`<defs><marker id="ar${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4f506b"/></marker></defs>`;
+  f.edges.forEach(e=>{const a=N[e.from],b=N[e.to];if(!a||!b)return;const ha=box(a)[1],hb=box(b)[1];const ya=a.y+(b.y>a.y?ha/2:-ha/2),yb=b.y+(b.y>a.y?-hb/2-2:hb/2+2);
+   h+=`<line x1="${a.x}" y1="${ya}" x2="${b.x}" y2="${yb}" stroke="#4f506b" stroke-width="1.5" ${e.dashed?'stroke-dasharray="5 3"':''} marker-end="url(#ar${i})"/>${e.label?`<text class="el" x="${(a.x+b.x)/2+6}" y="${(ya+yb)/2}">${esc(e.label)}</text>`:''}`});
+  f.nodes.forEach(n=>{const [w,hh]=box(n);h+=`<g class="pn" data-ref="${esc(n.ref)}" data-key="${esc(n.key)}" tabindex="0" role="button"><rect x="${n.x-w/2}" y="${n.y-hh/2}" width="${w}" height="${hh}" rx="8"/>${n.label.map((t,j)=>`<text x="${n.x}" y="${n.y-hh/2+18+j*13}" text-anchor="middle">${esc(t)}</text>`).join('')}</g>`});
+  s.innerHTML=h;const pick=g=>{document.querySelectorAll('.pn.on').forEach(x=>x.classList.remove('on'));g.classList.add('on');showStop(g.dataset.ref,g.dataset.key,g.textContent)};
+  s.addEventListener('click',ev=>{const g=ev.target.closest('.pn');if(g)pick(g)});s.addEventListener('keydown',ev=>{const g=ev.target.closest('.pn');if(g&&ev.key==='Enter')pick(g)})})}
+function showStop(ref,key,label){const r=T.routes[ref],eid=TT_ENT[key],k=secKey('tartarus-guide#'+ref);let h=`<h2>${esc(label)}</h2>`;
+  if(r)h+=`<p><span class="st ${stc(r.status)}">${esc(r.status)}</span> <b>${esc(r.leg)}</b></p><div class="prose">${r.what.replace(/<\/?td>/g,'')}</div>${r.supports?`<p class="small"><b>What it shows:</b> ${esc(r.supports)}</p>`:''}${r.open?`<p class="small"><b>Still open:</b> ${esc(r.open)}</p>`:''}`;
+  h+=`<div class="chips">${eid&&ent(eid)?`<a class="chip" href="#e-${eid}">Lore entry</a>`:''}${k?`<a class="chip" href="${secHash(k)}">Read in the field guide</a>`:''}</div>`;
+  const p=$('#ttp');p.classList.remove('muted');p.innerHTML=h;wire(p);p.scrollIntoView({block:'nearest',behavior:'smooth'})}
+</script>
+
+<script>
+
+let BUNDLE=null;const FILE={'data/lore.json':'lore','data/plots.json':'plots','data/journal.json':'journal','data/places_party.json':'places','data/bonds.json':'bonds','data/regions.json':'regions'};
+async function getJSON(u){const k=FILE[u];if(!k||!BUNDLE)throw new Error('not available');return JSON.parse(JSON.stringify(BUNDLE[k]))}
+function rpc(fn,args){return fetch(CFG.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key},body:JSON.stringify(args)}).then(r=>{if(!r.ok)throw new Error('http-'+r.status);return r.json()})}
+function noLink(msg){$('#app').innerHTML=`<section class="card" style="max-width:520px;margin:40px auto;text-align:center"><h1>The Muted Musing</h1><p>${msg}</p><p class="small muted">Open the private link your DM sent you. If it still fails, copy the whole link, including everything after the #, and try again.</p></section>`}
+async function load(){let tok=null;const m=/(?:^|[#&])p=([A-Za-z0-9]{20,100})/.exec(location.hash);
+  if(m){tok=m[1];try{localStorage.setItem('mm-tok',tok)}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
+  else{try{tok=localStorage.getItem('mm-tok')}catch(e){}}
+  if(!tok){noLink('This journal opens only from your private link.');return}
+  let res;try{res=await rpc('tmd_party_get',{p_token:tok})}catch(e){noLink('The journal could not be reached. Check your connection and try again.');return}
+  if(!res||!res.ok){try{localStorage.removeItem('mm-tok')}catch(e){}noLink('This link was not recognised.');return}
+  BUNDLE=res.content;LO=BUNDLE.lore;RG=BUNDLE.regions;RG.regions.forEach(r=>{if(r.map)r.map=r.map.replace(/^maps\//,'')});W={entities:{},sections:{},anchors:{},relationships:[],rulings:[],questions:[],documents:{},tags:{}};Q={quests:{},groups:{},connections:[]};TL=[];T={figures:[],routes:{}};
+  if(PCN[res.pc]){if(!sessionStorage.getItem('mm-landed')){curPC=res.pc;try{localStorage.setItem('mm-pc',curPC);sessionStorage.setItem('mm-landed','1')}catch(e){}}}
+  window.ME=res.pc;
+  $('#pcs').innerHTML=PCS.map(([p,n])=>`<a class="pc${p===res.pc?' me':''}" href="#hero-${p}" title="${n}${p===res.pc?' (you)':''}" data-p="${p}">${n[0]}</a>`).join('');
+  route()}
+function route(){if(/(?:^#|&)p=/.test(location.hash)){load();return}let h=decodeURIComponent(location.hash.slice(1))||'hero-'+curPC;if(!BUNDLE)return;if(/^(d-|s-|q-|quests|tl-|th-|search|hero-proto|plots-proto|tartarus|p=)/.test(h)&&h!=='quests')h='hero-'+curPC;let v='hero',html,after;
+  if(h==='hero-proto'){html=viewHeroProto();after=viewHeroProtoAfter}
+  else if(h.startsWith('hero-')){const pc=PCN[h.slice(5)]?h.slice(5):'esme';if(VIEW==='party'){curPC=pc;try{localStorage.setItem('mm-pc',pc)}catch(e){}html=viewHeroStory(pc);after=()=>afterHeroStory(pc)}else{html=viewHero(pc);after=wireSeg}}
+  else if(h==='lore'){v='lore';html=viewLore();after=afterLore}
+  else if(h.startsWith('e-')){v='lore';html=viewEntity(h.slice(2));after=wireSeg}
+  else if(h.startsWith('d-')){v='lore';html=viewDoc(h.slice(2))}
+  else if(h.startsWith('s-')){v='lore';const [d,...s]=h.slice(2).split('--');html=viewSection(d+'#'+s.join('--'))}
+  else if(h.startsWith('bonds')){v='bonds';const id=h.slice(6)||curPC;html=viewBonds();after=()=>afterBonds(id)}
+  else if(h==='plots'){v='plots';html=viewPlots();after=afterPlots}
+  else if(h==='plots-proto'){v='plots';html=viewPlotsProto();after=afterPlotsProto}
+  else if(h==='quests-proto'){v='quests';html=viewQuestsProto();after=()=>{document.body.classList.add('plotsview')}}
+  else if(h.startsWith('tl-')){v='plots';html=viewTimeline(h.slice(3));after=afterTimeline}
+  else if(h.startsWith('th-')){v='plots';html=viewThread(h.slice(3))}
+  else if(h==='quests'||h.startsWith('journal')){v='quests';const sel=h.slice(8);html=viewJournal();after=()=>afterJournal(sel)}
+  else if(h.startsWith('quests')){v='quests';html=viewQuests(h.slice(7))}
+  else if(h.startsWith('q-')){v='quests';html=viewQuest(h.slice(2))}
+  else if(h==='map'){v='map';if(VIEW==='party'){html=viewMapParty();after=afterMapParty}else{html=`<div class="row" style="justify-content:flex-end">${viewSeg()}</div>`+viewMap();after=wireSeg}}
+  else if(h.startsWith('region-')){v='map';const id=h.slice(7);if(VIEW==='party'){html='<p class="muted">Loading…</p>';after=()=>afterPlaceParty('region',id)}else{html=`<div class="row" style="justify-content:flex-end">${viewSeg()}</div>`+viewRegion(id);after=wireSeg}}
+  else if(h.startsWith('place-')){v='map';const id=h.slice(6);html='<p class="muted">Loading…</p>';after=()=>afterPlaceParty('other',id)}
+  else if(h==='tartarus'&&VIEW==='party'){v='map';html='<p class="muted">Loading…</p>';after=()=>afterPlaceParty('other','1')}
+  else if(h==='tartarus'){v='map';html=viewTartarus();after=afterTartarus}
+  else html=viewHero(curPC);
+  document.body.classList.toggle('bondsview',v==='bonds');document.body.classList.toggle('plotsview',v==='plots'||v==='quests');
+  const app=$('#app');app.style.animation='none';app.offsetHeight;app.style.animation='';app.innerHTML=html;wire(app);
+  document.querySelectorAll('#tabs a').forEach(a=>{a.dataset.t===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  document.querySelector('#tabs a[data-t=hero]').href='#hero-'+curPC;document.querySelector('#tabs a[data-t=bonds]').href='#bonds-'+curPC;
+  document.querySelectorAll('#pcs .pc').forEach(a=>{a.dataset.p===curPC?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+  if(after)after();
+  const q=$('#q');if(q)q.addEventListener('input',()=>{$('#hits').innerHTML=loreSearch(q.value);wire($('#hits'))});
+  const qq=$('#qq');if(qq)qq.addEventListener('input',()=>{const s=qq.value.trim().toLowerCase();$('#qhits').innerHTML=s.length<2?'':`<div class="card" style="margin:8px 0"><ul class="list">${Object.values(Q.quests).filter(x=>(x.title+' '+x.goal+' '+x.story+' '+x.npcs).toLowerCase().includes(s)).slice(0,30).map(x=>`<li><a href="#q-${x.id}"><b>${esc(x.title)}</b></a> <span class="st ${qStatusClass(x.status)}">${esc(x.status)}</span></li>`).join('')||'<li class="muted">No quests match.</li>'}</ul></div>`});
+  window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+load().catch(e=>{$('#loading').textContent='The journal could not load: '+e.message});
+</script>
+</body>
+</html>
