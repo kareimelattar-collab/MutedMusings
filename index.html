@@ -453,7 +453,7 @@ function viewHero(pc){if(!PCN[pc])pc='esme';curPC=pc;try{localStorage.setItem('m
 
 
 let VIEW='party';
-function setView(v){VIEW=v;try{localStorage.setItem('mm-view',v)}catch(e){}}
+function setView(v){if(window.ME==='guest')return;VIEW=v;try{localStorage.setItem('mm-view',v)}catch(e){}}
 let LO=null,loreGroup='All',cTrail=[];
 const ROMAN=['I','II','III','IV','V','VI','VII','VIII'];
 const LGROUPS=['People','Gods and powers','Factions and groups','Places','Things and systems','Events'];
@@ -916,11 +916,31 @@ async function afterWelcome(){const w=await getJSON('data/welcome.json').catch((
    <h2>The story so far</h2><ol class="wel-acts">${w.acts.map(([t,x])=>`<li><b>${esc(t)}</b><p>${esc(x)}</p></li>`).join('')}</ol>
    <div class="hsRole" style="margin-top:14px"><span class="small muted">Where things stand</span><b>${esc(w.now)}</b></div>
    <p class="small muted" style="margin-top:14px">${esc(w.tip)}</p></section>`}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-gfx]');if(b){e.preventDefault();rFx(b.dataset.gfx,b,{img:b.dataset.img})}});
-function guestFx(r){const out=[];const add=(n,fx,img)=>{if(fx)out.push([n,fx,img||r.img])};
-  (r.simple||[]).forEach(a=>add(a.n,a.fx,a.id==='giant'?r.giantImg:null));(r.elements||[]).forEach(e=>add(e.n,e.fx));
-  (r.abilities||[]).forEach(a=>{if(a.choices&&a.choices.some(c=>c.fx))a.choices.forEach(c=>add(a.n+' · '+c.label,c.fx));else add(a.n,a.fx)});
-  return out.length?`<p class="rnote" style="margin-bottom:4px">Try the effects:</p><div class="chips">${out.map(([n,fx,img])=>`<button type="button" class="chip" data-gfx="${esc(fx)}" data-img="${esc(img||'')}">${esc(n)}</button>`).join('')}</div>`:''}
+document.addEventListener('click', e => {
+  const button = e.target.closest('button[data-gfx]');
+  if (!button || window.ME !== 'guest') return;
+  rFx(button.dataset.gfx, button, {img:button.dataset.img});
+  const status = button.closest('.rteaser')?.querySelector('[data-preview-status]');
+  if (status) status.textContent = 'Previewed ' + button.textContent.trim() + '.';
+});
+function guestFx(r) {
+  const previews = [];
+  const namedEffects = {
+    'In your blood':'fern_sigil', "Kora's cycle":'fern_bloom', 'Two voices':'mark',
+    'The Khopesh and the Aegis':'interpose', "The General's Eye":'mark', 'Call Bart IV':'bart_wild'
+  };
+  const add = (name, fx, img) => {
+    if (name) previews.push([name, fx || namedEffects[name] || 'mark', img || r.img || '']);
+  };
+  (r.simple || []).forEach(a => add(a.n, a.fx, a.id === 'giant' ? r.giantImg : null));
+  (r.elements || []).forEach(e => add(e.n, e.fx));
+  (r.abilities || []).forEach(a => {
+    add(a.n, a.fx);
+    (a.choices || []).forEach(c => add(a.n + ' · ' + c.label, c.fx || a.fx));
+  });
+  if (!previews.length) return '';
+  return `<p class="rnote">Try an ability preview</p><div class="chips">${previews.map(([name,fx,img]) => `<button type="button" class="chip" data-gfx="${esc(fx)}" data-img="${esc(img)}">${esc(name)}</button>`).join('')}</div><p class="rannouncement" data-preview-status role="status"></p>`;
+}
 function guestNav(){
   return GU.length?`<details class="gmenu"><summary class="gsum" aria-label="Guests"><span class="gl">Guests ▾</span><span class="gs">+${GU.length}</span></summary><div class="gdrop"><a href="#welcome"><b>Catch me up</b><span>For visitors</span></a>${GU.map(g=>`<a href="#guest-${g.id}"><b>${esc(g.name)}</b><span>${esc(g.cls)}</span></a>`).join('')}</div></details>`:'';
 }
@@ -956,14 +976,15 @@ function kitHtml(k, id) {
 }
 function kitWire(k, id) {
   const el = $('#kit'); if (!el) return;
-  const st = rState('g-' + id); if (!st.face) st.face = k.faces[0].id;
-  const say = t => { el.querySelector('#kit-say').textContent = t; };
   const visitor = window.ME === 'guest';
+  const st = visitor ? {sp:{}, face:k.faces[0].id} : rState('g-' + id);
+  if (!st.face) st.face = k.faces[0].id;
+  const say = t => { el.querySelector('#kit-say').textContent = t; };
   const left = p => Math.max(0, p.max - (st.sp[p.id] || 0));
   let last;
   function draw() {
-    el.querySelector('#kit-track').style.display = visitor ? 'none' : '';
-    el.querySelector('#kit-track').innerHTML = `${k.maskLocked ? '' : `<span class="rstance" role="group" aria-label="Face">${k.faces.map(f =>
+    el.querySelector('#kit-track').hidden = visitor;
+    el.querySelector('#kit-track').innerHTML = visitor ? '' : `${k.maskLocked ? '' : `<span class="rstance" role="group" aria-label="Face">${k.faces.map(f =>
       `<button type="button" class="rbtn${st.face === f.id ? ' on' : ''}" data-k="face" data-v="${f.id}" aria-pressed="${st.face === f.id}">${esc(f.n)}</button>`).join('')}</span>`}
       ${k.pools.filter(p => !p.face || p.face === st.face).map(p => `<span class="rpool"><b>${esc(p.label)} <span class="rvalue">${left(p)}/${p.max}</span></b>${Array.from({length:p.max}, (_, i) =>
         `<button type="button" class="pip${i < left(p) ? '' : ' sp'}" data-k="pip" data-v="${p.id}" data-i="${i}" aria-label="Set ${esc(p.label)} to ${i < left(p) ? i : i + 1}"></button>`).join('')}</span>`).join('')}
@@ -980,21 +1001,22 @@ function kitWire(k, id) {
         ${st.memLast ? `<p class="rfeedback">${esc(st.memLast)}</p>` : ''}</div>`; }
       if (t.shift) return `<div class="rab shiftcard"><b tabindex="-1">${esc(t.n)}</b><span class="tg">${esc(t.tag)}</span><p>${esc(t.text)}</p>
         ${st.form ? `<p class="shift-now${st.form.miss ? ' miss' : ''}"><b>${st.form.miss ? `The shift slipped. Instead of ${esc(st.form.meant)}, you are` : 'You are'}</b> ${esc(st.form.as)}</p><button type="button" class="rbtn" data-k="unshift">Return to your own face</button>` : ''}
-        ${st.shiftPending != null ? `<div class="bart-save"><p>Becoming <b>${esc(st.shiftPending)}</b>. Roll a d10.</p><button type="button" class="rbtn" data-k="shiftok">5 or higher</button><button type="button" class="rbtn" data-k="shiftmiss">1–4</button><button type="button" class="rbtn" data-k="shiftcancel">Cancel</button></div>`
+        ${st.shiftPending != null ? `<div class="bart-save"><p>Becoming <b>${esc(st.shiftPending)}</b>. ${visitor ? 'Choose a preview.' : 'Roll a d10.'}</p><button type="button" class="rbtn" data-k="shiftok">${visitor ? "Show shift" : "5 or higher"}</button><button type="button" class="rbtn" data-k="shiftmiss">${visitor ? "Show misfire" : "1–4"}</button><button type="button" class="rbtn" data-k="shiftcancel">Cancel</button></div>`
         : `<span class="rmark"><input id="kit-who" aria-label="Who to become" placeholder="Who are you becoming?" maxlength="60"></span><button type="button" class="rbtn" data-k="shift">Shift</button>`}</div>`;
       if (t.locked) return `<div class="rab lck off"><b tabindex="-1">🔒 ${esc(t.n)}</b><span class="tg">${esc(t.tag)}</span><p>${esc(t.text)}</p></div>`;
       return `<div class="rab${off ? ' off' : ''}"><b tabindex="-1">${esc(t.n)}</b><span class="tg">${esc((k.maskLocked ? t.tag.replace(/^Arcane face · /, '') : t.tag).replace(/^./, c => c.toUpperCase()))}</span><p>${esc(t.text)}</p>
-        <button type="button" class="rbtn" data-k="use" data-v="${i}" ${off ? 'disabled' : ''}>${p ? 'Use' : 'Play'}</button></div>`; }).join('')}</div>`).join('');
+        <button type="button" class="rbtn" data-k="use" data-v="${i}" ${off ? 'disabled' : ''}> ${visitor ? 'Preview' : p ? 'Use' : 'Play'}</button></div>`; }).join('')}</div>`).join('');
   }
   el.onclick = e => {
     const b = e.target.closest('button[data-k]'); if (!b || b.disabled) return;
     const {k: kind, v, i} = b.dataset;
+    if (visitor && ['face','pip','short','long'].includes(kind)) return;
     if (kind === 'face') { if (st.face === v) return; const mp = k.pools.find(x => x.id === 'mask');
       if (mp && !left(mp)) { say('Mask Shift is spent until a short rest.'); return; } if (mp) st.sp.mask = (st.sp.mask || 0) + 1; st.face = v; rFx('vp_mask', b, {}); say(k.faces.find(x => x.id === v).n + '.'); }
     else if (kind === 'pip') { const p = k.pools.find(x => x.id === v); const t = +i < left(p) ? +i : +i + 1; st.sp[v] = p.max - t; }
     else if (kind === 'short') { k.pools.filter(p => p.rest === 'short').forEach(p => delete st.sp[p.id]); say('Short rest.'); }
     else if (kind === 'long') { st.sp = {}; delete st.shiftPending; say('Long rest · everything restored.'); rFx('rest', b, {}); }
-    else if (kind === 'shift') { const w = (el.querySelector('#kit-who')?.value || '').trim(); if (!w) { say('Type who you are becoming first.'); el.querySelector('#kit-who')?.focus(); return; } st.shiftPending = w; delete st.genOnly; say('Roll your curse d10.'); }
+    else if (kind === 'shift') { const w = (el.querySelector('#kit-who')?.value || '').trim(); if (!w) { say('Type who you are becoming first.'); el.querySelector('#kit-who')?.focus(); return; } st.shiftPending = w; delete st.genOnly; say(visitor ? 'Choose how the shift plays out.' : 'Roll your curse d10.'); }
     else if (kind === 'shiftok') { st.form = {as: st.shiftPending}; delete st.shiftPending; rFx('vp_mask', b, {}); say('You are now ' + st.form.as + '.'); }
     else if (kind === 'shiftmiss') { st.form = {as: randomForm(k.gen), miss: true, meant: st.shiftPending}; delete st.shiftPending; rFx('vp_misfire', b, {}); say('Misfire. You are now ' + st.form.as + '.'); }
     else if (kind === 'shiftcancel') { delete st.shiftPending; }
@@ -1002,7 +1024,8 @@ function kitWire(k, id) {
     else if (kind === 'unshift') { delete st.memLast; delete st.form; say('Your own face again.'); rFx('vp_ring', b, {}); }
     else if (kind === 'use' && k.turn[+v].pool === 'mask') { const other = k.faces.find(f => f.id !== st.face); el.querySelector(`button[data-k="face"][data-v="${other.id}"]`)?.click(); return; }
     else if (kind === 'use') { const t = k.turn[+v]; if (t.pool && !visitor) st.sp[t.pool] = (st.sp[t.pool] || 0) + 1; rFx(t.fx, b, {}); say(t.n + '.'); }
-    rSave('g-' + id, st); draw();
+    if (!visitor) rSave('g-' + id, st);
+    draw();
     el.querySelector(`button[data-k="${kind}"][data-v="${v}"]${i != null ? `[data-i="${i}"]` : ''}`)?.focus({preventScroll:true});
   };
   draw();
@@ -1041,8 +1064,8 @@ async function afterGuest(id){
 }
 
 let RL=null;const rKey=pc=>'mm-relic-'+pc;
-function rState(pc){let st={};try{st=JSON.parse(localStorage.getItem(rKey(pc))||'{}')}catch(e){}st.sp=st.sp||{};st.arms=!!st.arms;return st}
-function rSave(pc,st){try{localStorage.setItem(rKey(pc),JSON.stringify(st))}catch(e){}}
+function rState(pc){if(window.ME==='guest')return{sp:{},arms:false};let st={};try{st=JSON.parse(localStorage.getItem(rKey(pc))||'{}')}catch(e){}st.sp=st.sp||{};st.arms=!!st.arms;return st}
+function rSave(pc,st){if(window.ME==='guest')return;try{localStorage.setItem(rKey(pc),JSON.stringify(st))}catch(e){}}
 
 const FX=(()=>{let cv,cx,acts=[],raf=0,last=0,W=0,H=0;const R=Math.random,TAU=Math.PI*2,rr=(a,b)=>a+R()*(b-a),pick=a=>a[Math.floor(R()*a.length)];
  const imgs={};const img=src=>{if(!src)return null;if(!imgs[src]){const i=new Image();i.src=assetURL(src);imgs[src]=i}return imgs[src]};
@@ -1916,7 +1939,7 @@ async function getJSON(u){const k=FILE[u];if(!k||!BUNDLE)throw new Error('not av
 function rpc(fn,args){return fetch(CFG.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key},body:JSON.stringify(args)}).then(r=>{if(!r.ok)throw new Error('http-'+r.status);return r.json()})}
 
 
-const TRK=(()=>{let tok=null,sid=Math.random().toString(36).slice(2,12),q=[],page=null,t0=0,acc=0;
+const TRK=(()=>{let tok=null,sid=Math.random().toString(36).slice(2,12),q=[],page=null,t0=0,acc=0,running=false;
   const now=()=>performance.now();
   const cur=()=>{const h=decodeURIComponent(location.hash.slice(1));return (h||'hero-'+curPC).slice(0,120)};
   const push=(k,p,t,m)=>{if(!tok)return;q.push({s:sid,k,p,t,m});if(q.length>=40)flush()};
@@ -1927,29 +1950,84 @@ const TRK=(()=>{let tok=null,sid=Math.random().toString(36).slice(2,12),q=[],pag
   function label(el){const d=Object.entries(el.dataset||{}).filter(([k])=>k!=='img').map(([k,v])=>k+'='+v).join(',');
     const txt=(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').trim().slice(0,40);
     const href=el.tagName==='A'?(el.getAttribute('href')||''):'';const ctx=((el.closest('.rab,.bart-option,.cyl,.rel,.kit')||{}).querySelector?.('b,h3')?.textContent||'').replace(/\s+/g,' ').trim().slice(0,30);return [el.tagName.toLowerCase(),ctx,d,href,txt].filter(Boolean).join('|').slice(0,160)}
-  return {start(t){tok=t;push('visit',cur());view();
-      addEventListener('hashchange',view);
+  return {start(t){if(tok===t)return;tok=t;q=[];page=null;t0=0;acc=0;push('visit',cur());view();
+      if(running)return;running=true;
+      addEventListener('hashchange',()=>{if(tok)view()});
       document.addEventListener('visibilitychange',()=>{if(document.hidden){if(t0){acc+=now()-t0;t0=0}flush(true)}else{t0=now()}});
       addEventListener('pagehide',()=>{closePage();flush(true)});
       document.addEventListener('click',e=>{const el=e.target.closest('a,button,summary,[role=button],[data-id],[data-node]');if(el)push('click',cur(),label(el))},true);
-      setInterval(()=>{if(acc||t0){const p=page;closePage();page=p;t0=document.hidden?0:now()}flush()},20000)},flush}})();
+      setInterval(()=>{if(acc||t0){const p=page;closePage();page=p;t0=document.hidden?0:now()}flush()},20000)},stop(){tok=null;q=[];page=null;t0=0;acc=0;},flush}})();
 function noLink(msg){$('#app').innerHTML=`<section class="card" style="max-width:520px;margin:40px auto;text-align:center"><h1>The Muted Musing</h1><p>${msg}</p><p class="small muted">Open the private link your DM sent you. If it still fails, copy the whole link, including everything after the #, and try again.</p></section>`}
-async function load(){let tok=null;const m=/(?:^|[#&])p=([A-Za-z0-9]{20,100})/.exec(location.hash);
-  if(m){tok=m[1];try{localStorage.setItem('mm-tok',tok)}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
-  else{try{tok=localStorage.getItem('mm-tok')}catch(e){}}
-  if(!tok){noLink('This journal opens only from your private link.');return}
-  let res;try{res=await rpc('tmd_party_get',{p_token:tok})}catch(e){noLink('The journal could not be reached. Check your connection and try again.');return}
-  if(!res||!res.ok){try{localStorage.removeItem('mm-tok')}catch(e){}noLink('This link was not recognised.');return}
-  BUNDLE=res.content;LO=BUNDLE.lore;GU=BUNDLE.guests||[];RG=BUNDLE.regions;RG.regions.forEach(r=>{if(r.map)r.map=r.map.replace(/^maps\//,'')});W={entities:{},sections:{},anchors:{},relationships:[],rulings:[],questions:[],documents:{},tags:{}};Q={quests:{},groups:{},connections:[]};TL=[];T={figures:[],routes:{}};
-  if(PCN[res.pc]){if(!sessionStorage.getItem('mm-landed')){curPC=res.pc;try{localStorage.setItem('mm-pc',curPC);sessionStorage.setItem('mm-landed','1')}catch(e){}}}
-  window.ME=res.pc;
-  if(res.pc==='guest'){document.body.classList.add('visitor');if(!sessionStorage.getItem('mm-landed')){try{sessionStorage.setItem('mm-landed','1')}catch(e){}history.replaceState(null,'','#welcome')}}
-  if(!PCN[res.pc]&&GU.some(g=>g.id===res.pc)&&!sessionStorage.getItem('mm-landed')){try{sessionStorage.setItem('mm-landed','1')}catch(e){}history.replaceState(null,'','#guest-'+res.pc)}
-  $('#pcs').innerHTML=PCS.map(([p,n])=>`<a class="pc${p===res.pc?' me':''}" href="#hero-${p}" title="${n}${p===res.pc?' (you)':''}" data-p="${p}">${n[0]}</a>`).join('');$('#gnav').innerHTML=guestNav();
-  route();TRK.start(tok)}
-function route(){if(/(?:^#|&)p=/.test(location.hash)){load();return}let h=decodeURIComponent(location.hash.slice(1))||'hero-'+curPC;if(!BUNDLE)return;if(/^(d-|s-|q-|quests|tl-|th-|search|hero-proto|plots-proto|tartarus|p=)/.test(h)&&h!=='quests')h='hero-'+curPC;let v='hero',html,after;
+let credentialRequest = 0;
+async function load() {
+  const request = ++credentialRequest;
+  const match = /(?:^|[#&])p=([A-Za-z0-9]{20,100})/.exec(location.hash);
+  let tok = match?.[1];
+  if (match) {
+    TRK.stop();
+    history.replaceState(null, '', location.pathname + location.search);
+  } else {
+    try { tok = sessionStorage.getItem('mm-visitor-token'); } catch(e) {}
+    if (!tok) { try { tok = localStorage.getItem('mm-tok'); } catch(e) {} }
+  }
+  if (!tok) { noLink('This journal opens only from your private link.'); return; }
+  let res;
+  try {
+    res = await rpc('tmd_party_get', {p_token:tok});
+  } catch(e) {
+    if (request === credentialRequest) noLink('The journal could not be reached. Check your connection and try again.');
+    return;
+  }
+  if (request !== credentialRequest) return;
+  if (!res?.ok) {
+    try { if (sessionStorage.getItem('mm-visitor-token') === tok) sessionStorage.removeItem('mm-visitor-token'); } catch(e) {}
+    try { if (localStorage.getItem('mm-tok') === tok) localStorage.removeItem('mm-tok'); } catch(e) {}
+    noLink('This link was not recognised.');
+    return;
+  }
+
+  const visitor = res.pc === 'guest';
+  window.ME = res.pc;
+  document.body.classList.toggle('visitor', visitor);
+  $('.brand').href = visitor ? '#welcome' : '#hero-esme';
+  if (visitor) {
+    TRK.stop();
+    VIEW = 'party';
+    try { sessionStorage.setItem('mm-visitor-token', tok); } catch(e) {}
+    if (match || !location.hash) history.replaceState(null, '', '#welcome');
+  } else {
+    try { sessionStorage.removeItem('mm-visitor-token'); } catch(e) {}
+    try { if (match) localStorage.setItem('mm-tok', tok); } catch(e) {}
+  }
+  BUNDLE = res.content;
+  LO = BUNDLE.lore; GU = BUNDLE.guests || []; RG = BUNDLE.regions;
+  PL = null; JN = null; PP = null; RL = null; B = null;
+  RG.regions.forEach(r => { if (r.map) r.map = r.map.replace(/^maps\//, ''); });
+  W={entities:{},sections:{},anchors:{},relationships:[],rulings:[],questions:[],documents:{},tags:{}};
+  Q={quests:{},groups:{},connections:[]}; TL=[]; T={figures:[],routes:{}};
+
+  if (!visitor) {
+    try {
+      if (match || !sessionStorage.getItem('mm-landed')) {
+        if (PCN[res.pc]) {
+          curPC = res.pc;
+          localStorage.setItem('mm-pc', curPC);
+          sessionStorage.setItem('mm-landed', '1');
+        } else if (GU.some(g => g.id === res.pc)) {
+          sessionStorage.setItem('mm-landed', '1');
+          history.replaceState(null, '', '#guest-' + res.pc);
+        }
+      }
+    } catch(e) {}
+  }
+  $('#pcs').innerHTML = PCS.map(([p,n]) => `<a class="pc${p===res.pc?' me':''}" href="#hero-${p}" title="${n}${p===res.pc?' (you)':''}" data-p="${p}">${n[0]}</a>`).join('');
+  $('#gnav').innerHTML = guestNav();
+  route();
+  if (!visitor) TRK.start(tok);
+}
+function route(){if(/(?:^#|&)p=/.test(location.hash)){load();return}let h=decodeURIComponent(location.hash.slice(1))||(window.ME==='guest'?'welcome':'hero-'+curPC);if(!BUNDLE)return;if(/^(d-|s-|q-|quests|tl-|th-|search|hero-proto|plots-proto|tartarus|p=)/.test(h)&&h!=='quests')h='hero-'+curPC;let v='hero',html,after;
   if(h==='hero-proto'){html=viewHeroProto();after=viewHeroProtoAfter}
-  else if(h.startsWith('hero-')){const pc=PCN[h.slice(5)]?h.slice(5):'esme';if(VIEW==='party'){curPC=pc;try{localStorage.setItem('mm-pc',pc)}catch(e){}html=viewHeroStory(pc);after=()=>afterHeroStory(pc)}else{html=viewHero(pc);after=wireSeg}}
+  else if(h.startsWith('hero-')){const pc=PCN[h.slice(5)]?h.slice(5):'esme';if(VIEW==='party'){curPC=pc;if(window.ME!=='guest'){try{localStorage.setItem('mm-pc',pc)}catch(e){}}html=viewHeroStory(pc);after=()=>afterHeroStory(pc)}else{html=viewHero(pc);after=wireSeg}}
   else if(h==='lore'){v='lore';html=viewLore();after=afterLore}
   else if(h.startsWith('e-')){v='lore';html=viewEntity(h.slice(2));after=wireSeg}
   else if(h.startsWith('d-')){v='lore';html=viewDoc(h.slice(2))}
@@ -1970,6 +2048,7 @@ function route(){if(/(?:^#|&)p=/.test(location.hash)){load();return}let h=decode
   else if(h.startsWith('place-')){v='map';const id=h.slice(6);html='<p class="muted">Loading…</p>';after=()=>afterPlaceParty('other',id)}
   else if(h==='tartarus'&&VIEW==='party'){v='map';html='<p class="muted">Loading…</p>';after=()=>afterPlaceParty('other','1')}
   else if(h==='tartarus'){v='map';html=viewTartarus();after=afterTartarus}
+  else if(window.ME==='guest'){html='<div id="wel"><p class="muted">Loading…</p></div>';after=afterWelcome}
   else html=viewHero(curPC);
   document.body.classList.toggle('bondsview',v==='bonds');document.body.classList.toggle('plotsview',v==='plots'||v==='quests');
   const app=$('#app');app.style.animation='none';app.offsetHeight;app.style.animation='';app.innerHTML=html;wire(app);
