@@ -78,6 +78,9 @@ body.stone main{filter:grayscale(1) contrast(1.15) brightness(.9);transition:fil
 
 .lyra-statline{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 4px;font-size:14px}.lyra-statline b{color:#e7c98f;font-weight:700}
 .lyra-locked{opacity:.6;font-style:italic}.lyra-dmpeek{display:block;font-style:normal;color:#f3a596;font-size:12.5px;margin-top:2px}
+.wel h2{margin:18px 0 8px}.wel-lead{font-size:17px;line-height:1.6}.wel-heroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.wel-hero{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}.wel-hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}.wel-hero span{font-size:13px;color:var(--soft);line-height:1.45}
+.wel-acts{padding-left:20px}.wel-acts li{margin:8px 0}.wel-acts p{margin:2px 0 0;line-height:1.55}button.chip{cursor:pointer;font:inherit}
 .kit{display:block}.shift-now{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:#b98cff22;border:1px solid #b98cff}.shift-now.miss{background:#ff3a5a1f;border-color:#ff7a8a}.shift-now small{color:#e9e2f1}.shiftcard{grid-column:1/-1}.mem{display:grid;gap:6px;margin:6px 0 0}.mem div{display:flex;gap:10px;align-items:baseline}.mem dt{flex:0 0 120px}.mem dt .rbtn{width:100%}.mem dd{margin:0;font-size:13.5px;color:#e9e2f1}@media(max-width:560px){.mem div{flex-direction:column}.mem dt{flex-basis:auto}}.kit-scores{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}.kit-scores div{text-align:center;padding:6px;border-radius:10px;background:#ffffff10;border:1px solid #ffffff22}.kit-scores b{display:block;font-size:12px;color:#e7c98f}.kit-scores span{font-size:20px;font-weight:700}.kit-scores small{display:block;color:#cfc6dd}
 .kit-facenote{margin:6px 0;padding:8px 12px;border-radius:10px;border-left:3px solid #b98cff;background:#b98cff18}.kit-facenote.face-phantom{border-color:#7fe0c8;background:#7fe0c814}
 @media(max-width:560px){.kit-scores{grid-template-columns:repeat(3,1fr)}}
@@ -907,8 +910,19 @@ async function afterPlaceParty(kind,id){if(!PP)PP=await getJSON('data/places_par
 
 
 let GU=[];
+async function afterWelcome(){const w=await getJSON('data/welcome.json').catch(()=>null);const box=$('#wel');if(!box?.isConnected)return;if(!w){box.innerHTML='<p class="muted">Not available.</p>';return}
+  box.innerHTML=`<section class="wel"><p class="small muted" style="margin:0">For visitors</p><h1 style="margin:2px 0 8px">${esc(w.title)}</h1><p class="wel-lead">${esc(w.intro)}</p>
+   <h2>The heroes</h2><div class="wel-heroes">${w.heroes.map(([id,n,t])=>`<a class="wel-hero" href="#hero-${id}"><img src="${esc(assetURL('portraits/'+id+'.webp'))}" alt="" loading="lazy"><b>${esc(n)}</b><span>${esc(t)}</span></a>`).join('')}</div>
+   <h2>The story so far</h2><ol class="wel-acts">${w.acts.map(([t,x])=>`<li><b>${esc(t)}</b><p>${esc(x)}</p></li>`).join('')}</ol>
+   <div class="hsRole" style="margin-top:14px"><span class="small muted">Where things stand</span><b>${esc(w.now)}</b></div>
+   <p class="small muted" style="margin-top:14px">${esc(w.tip)}</p></section>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gfx]');if(b){e.preventDefault();rFx(b.dataset.gfx,b,{img:b.dataset.img})}});
+function guestFx(r){const out=[];const add=(n,fx,img)=>{if(fx)out.push([n,fx,img||r.img])};
+  (r.simple||[]).forEach(a=>add(a.n,a.fx,a.id==='giant'?r.giantImg:null));(r.elements||[]).forEach(e=>add(e.n,e.fx));
+  (r.abilities||[]).forEach(a=>{if(a.choices&&a.choices.some(c=>c.fx))a.choices.forEach(c=>add(a.n+' · '+c.label,c.fx));else add(a.n,a.fx)});
+  return out.length?`<p class="rnote" style="margin-bottom:4px">Try the effects:</p><div class="chips">${out.map(([n,fx,img])=>`<button type="button" class="chip" data-gfx="${esc(fx)}" data-img="${esc(img||'')}">${esc(n)}</button>`).join('')}</div>`:''}
 function guestNav(){
-  return GU.length?`<details class="gmenu"><summary class="gsum" aria-label="Guests"><span class="gl">Guests ▾</span><span class="gs">+${GU.length}</span></summary><div class="gdrop">${GU.map(g=>`<a href="#guest-${g.id}"><b>${esc(g.name)}</b><span>${esc(g.cls)}</span></a>`).join('')}</div></details>`:'';
+  return GU.length?`<details class="gmenu"><summary class="gsum" aria-label="Guests"><span class="gl">Guests ▾</span><span class="gs">+${GU.length}</span></summary><div class="gdrop"><a href="#welcome"><b>Catch me up</b><span>For visitors</span></a>${GU.map(g=>`<a href="#guest-${g.id}"><b>${esc(g.name)}</b><span>${esc(g.cls)}</span></a>`).join('')}</div></details>`:'';
 }
 if(!window.__gmW){addEventListener('hashchange',()=>{const d=document.querySelector('.gmenu');if(d)d.open=false});window.__gmW=1}
 function guestBox(cur){
@@ -944,9 +958,11 @@ function kitWire(k, id) {
   const el = $('#kit'); if (!el) return;
   const st = rState('g-' + id); if (!st.face) st.face = k.faces[0].id;
   const say = t => { el.querySelector('#kit-say').textContent = t; };
+  const visitor = window.ME === 'guest';
   const left = p => Math.max(0, p.max - (st.sp[p.id] || 0));
   let last;
   function draw() {
+    el.querySelector('#kit-track').style.display = visitor ? 'none' : '';
     el.querySelector('#kit-track').innerHTML = `${k.maskLocked ? '' : `<span class="rstance" role="group" aria-label="Face">${k.faces.map(f =>
       `<button type="button" class="rbtn${st.face === f.id ? ' on' : ''}" data-k="face" data-v="${f.id}" aria-pressed="${st.face === f.id}">${esc(f.n)}</button>`).join('')}</span>`}
       ${k.pools.filter(p => !p.face || p.face === st.face).map(p => `<span class="rpool"><b>${esc(p.label)} <span class="rvalue">${left(p)}/${p.max}</span></b>${Array.from({length:p.max}, (_, i) =>
@@ -957,8 +973,8 @@ function kitWire(k, id) {
     el.querySelector('#kit-face').innerHTML = k.maskLocked ? '' : `<p class="kit-facenote face-${f.id}"><b>${esc(f.n)}</b> · ${esc(f.sub)}. ${esc(f.text)}</p>`;
     const groups = [...new Set(k.turn.filter(t => !t.face || t.face === st.face).map(t => t.g))];
     el.querySelector('#kit-turn').innerHTML = groups.map(g => `<h4 class="lyra-h">${esc(g)}</h4><div class="rabs">${k.turn.map((t, i) => [t, i]).filter(([t]) => t.g === g && (!t.face || t.face === st.face)).map(([t, i]) => {
-      const p = t.pool && k.pools.find(x => x.id === t.pool), off = p && !left(p);
-      if (t.memory) { const mp = k.pools.find(x => x.id === 'memory'), ok = st.form && left(mp);
+      const p = t.pool && k.pools.find(x => x.id === t.pool), off = p && !left(p) && !visitor;
+      if (t.memory) { const mp = k.pools.find(x => x.id === 'memory'), ok = st.form && (visitor || left(mp));
         return `<div class="rab shiftcard${ok ? '' : ' off'}"><b tabindex="-1">${esc(t.n)}</b><span class="tg">${esc(t.tag)}</span><p>${esc(t.text)}${st.form ? '' : ' Shift into someone first.'}</p>
         <dl class="mem">${t.choices.map(([cid, n, d]) => `<div><dt><button type="button" class="rbtn" data-k="mem" data-v="${cid}" ${ok ? '' : 'disabled'}>${esc(n)}</button></dt><dd>${esc(d)}</dd></div>`).join('')}</dl>
         ${st.memLast ? `<p class="rfeedback">${esc(st.memLast)}</p>` : ''}</div>`; }
@@ -982,10 +998,10 @@ function kitWire(k, id) {
     else if (kind === 'shiftok') { st.form = {as: st.shiftPending}; delete st.shiftPending; rFx('vp_mask', b, {}); say('You are now ' + st.form.as + '.'); }
     else if (kind === 'shiftmiss') { st.form = {as: randomForm(k.gen), miss: true, meant: st.shiftPending}; delete st.shiftPending; rFx('vp_misfire', b, {}); say('Misfire. You are now ' + st.form.as + '.'); }
     else if (kind === 'shiftcancel') { delete st.shiftPending; }
-    else if (kind === 'mem') { const t = k.turn.find(x => x.memory), c = t.choices.find(x => x[0] === v); if (!st.form || !c) return; st.sp.memory = (st.sp.memory || 0) + 1; st.memLast = `${c[1]} · ${st.form.as}. ${c[2]}`; rFx('vp_spell', b, {}); say(st.memLast); }
+    else if (kind === 'mem') { const t = k.turn.find(x => x.memory), c = t.choices.find(x => x[0] === v); if (!st.form || !c) return; if (!visitor) st.sp.memory = (st.sp.memory || 0) + 1; st.memLast = `${c[1]} · ${st.form.as}. ${c[2]}`; rFx('vp_spell', b, {}); say(st.memLast); }
     else if (kind === 'unshift') { delete st.memLast; delete st.form; say('Your own face again.'); rFx('vp_ring', b, {}); }
     else if (kind === 'use' && k.turn[+v].pool === 'mask') { const other = k.faces.find(f => f.id !== st.face); el.querySelector(`button[data-k="face"][data-v="${other.id}"]`)?.click(); return; }
-    else if (kind === 'use') { const t = k.turn[+v]; if (t.pool) st.sp[t.pool] = (st.sp[t.pool] || 0) + 1; rFx(t.fx, b, {}); say(t.n + '.'); }
+    else if (kind === 'use') { const t = k.turn[+v]; if (t.pool && !visitor) st.sp[t.pool] = (st.sp[t.pool] || 0) + 1; rFx(t.fx, b, {}); say(t.n + '.'); }
     rSave('g-' + id, st); draw();
     el.querySelector(`button[data-k="${kind}"][data-v="${v}"]${i != null ? `[data-i="${i}"]` : ''}`)?.focus({preventScroll:true});
   };
@@ -1334,7 +1350,7 @@ function lyraHtml(r, owner, dmView) {
   const img = `<div class="relImg" id="relImg"><img src="${esc(assetURL(pic))}" alt="${esc(alt)}"></div>`;
   const head = `<p class="rsub">Esme’s companion · Hound of Artemis</p><h3>${esc(r.name)}</h3><p>${esc(r.summary)}</p>`;
   if (!owner) return `<section class="rel rteaser">${img}<div>${head}<p class="rnote" style="margin-bottom:4px">What she can do:</p>
-    <div class="chips">${r.simple.map(a => `<span class="chip">${esc(a.n)}</span>`).join('')}</div><p class="rnote">Only Esme sees the full details.</p></div></section>`;
+    ${window.ME === 'guest' ? guestFx(r) : `<div class="chips">${r.simple.map(a => `<span class="chip">${esc(a.n)}</span>`).join('')}</div>`}<p class="rnote">Only Esme sees the full details.</p></div></section>`;
   return `<section class="rel" id="lyra-card">${img}<div>${head}
     <p class="lyra-statline">${(giant ? [...r.stats.slice(0,2), ...r.giantStats] : r.stats).map(([k,v]) => `<span><b>${esc(k)}</b> ${esc(v)}</span>`).join('')}</p>
     ${r.ddb ? `<p class="rnote"><a href="${esc(r.ddb)}" target="_blank" rel="noopener">Full stats on D&amp;D Beyond</a></p>` : `<p class="rnote">Full stat block and attack numbers live on D&amp;D Beyond.</p>`}
@@ -1408,7 +1424,7 @@ function relicHtml(pc){const r=RL&&RL[pc];if(!r)return'';const nm=HERO[pc][0].sp
   const head=`<p class="rsub">${esc(nm)}’s relic · ${esc(r.sub)}</p><h3>${esc(r.name)}</h3><p class="rrar">${esc(r.rarity)}</p>`;
   if(r.pending)return `<section class="rel">${img}<div>${head}<p class="rnote">Being written up for the site.</p></div></section>`;
   const desc=r.desc.map(t=>`<p>${esc(t)}</p>`).join('');
-  if(!owner)return `<section class="rel rteaser">${img}<div>${head}${desc}<p class="rnote" style="margin-bottom:4px">What it can do:</p><div class="chips">${r.abilities.map(a=>`<span class="chip">${esc(a.n)}</span>`).join('')}</div><p class="rnote">Only ${esc(nm)} sees the full details.</p></div></section>`;
+  if(!owner)return `<section class="rel rteaser">${img}<div>${head}${desc}${window.ME==='guest'?guestFx(r):`<p class="rnote" style="margin-bottom:4px">What it can do:</p><div class="chips">${r.abilities.map(a=>`<span class="chip">${esc(a.n)}</span>`).join('')}</div>`}<p class="rnote">Only ${esc(nm)} sees the full details.</p></div></section>`;
   const ladder = L => L ? `<div class="rlad"><b class="rladT">${esc(L.title)}</b>
     <p class="rnote" style="margin:2px 0 6px">${esc(L.intro)}</p>
     ${L.rows.map(x => `<div class="rstep${x.on ? ' on' : ''}" ${x.id ? `data-bond-tier="${x.id}"` : ''}><span aria-hidden="true">•</span>
@@ -1895,9 +1911,28 @@ function showStop(ref,key,label){const r=T.routes[ref],eid=TT_ENT[key],k=secKey(
 <script>
 
 function assetURL(u){return u}
-let BUNDLE=null;const FILE={'data/lore.json':'lore','data/plots.json':'plots','data/journal.json':'journal','data/places_party.json':'places','data/bonds.json':'bonds','data/regions.json':'regions','data/guests.json':'guests','data/relics.json':'relics'};
+let BUNDLE=null;const FILE={'data/lore.json':'lore','data/plots.json':'plots','data/journal.json':'journal','data/places_party.json':'places','data/bonds.json':'bonds','data/regions.json':'regions','data/guests.json':'guests','data/relics.json':'relics','data/welcome.json':'welcome'};
 async function getJSON(u){const k=FILE[u];if(!k||!BUNDLE)throw new Error('not available');return JSON.parse(JSON.stringify(BUNDLE[k]))}
 function rpc(fn,args){return fetch(CFG.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key},body:JSON.stringify(args)}).then(r=>{if(!r.ok)throw new Error('http-'+r.status);return r.json()})}
+
+
+const TRK=(()=>{let tok=null,sid=Math.random().toString(36).slice(2,12),q=[],page=null,t0=0,acc=0;
+  const now=()=>performance.now();
+  const cur=()=>{const h=decodeURIComponent(location.hash.slice(1));return (h||'hero-'+curPC).slice(0,120)};
+  const push=(k,p,t,m)=>{if(!tok)return;q.push({s:sid,k,p,t,m});if(q.length>=40)flush()};
+  function flush(beacon){if(!tok||!q.length)return;const ev=q.splice(0,60);
+    try{fetch(CFG.url+'/rest/v1/rpc/tmd_track',{method:'POST',keepalive:!!beacon,headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key},body:JSON.stringify({p_token:tok,p_events:ev})}).catch(()=>{})}catch(e){}}
+  function closePage(){if(page==null)return;if(!document.hidden&&t0)acc+=now()-t0;if(acc>=1000)push('time',page,null,Math.round(acc));acc=0;t0=0}
+  function view(){const p=cur();if(p===page)return;closePage();page=p;t0=document.hidden?0:now();push('view',p)}
+  function label(el){const d=Object.entries(el.dataset||{}).filter(([k])=>k!=='img').map(([k,v])=>k+'='+v).join(',');
+    const txt=(el.getAttribute('aria-label')||el.textContent||'').replace(/\s+/g,' ').trim().slice(0,40);
+    const href=el.tagName==='A'?(el.getAttribute('href')||''):'';const ctx=((el.closest('.rab,.bart-option,.cyl,.rel,.kit')||{}).querySelector?.('b,h3')?.textContent||'').replace(/\s+/g,' ').trim().slice(0,30);return [el.tagName.toLowerCase(),ctx,d,href,txt].filter(Boolean).join('|').slice(0,160)}
+  return {start(t){tok=t;push('visit',cur());view();
+      addEventListener('hashchange',view);
+      document.addEventListener('visibilitychange',()=>{if(document.hidden){if(t0){acc+=now()-t0;t0=0}flush(true)}else{t0=now()}});
+      addEventListener('pagehide',()=>{closePage();flush(true)});
+      document.addEventListener('click',e=>{const el=e.target.closest('a,button,summary,[role=button],[data-id],[data-node]');if(el)push('click',cur(),label(el))},true);
+      setInterval(()=>{if(acc||t0){const p=page;closePage();page=p;t0=document.hidden?0:now()}flush()},20000)},flush}})();
 function noLink(msg){$('#app').innerHTML=`<section class="card" style="max-width:520px;margin:40px auto;text-align:center"><h1>The Muted Musing</h1><p>${msg}</p><p class="small muted">Open the private link your DM sent you. If it still fails, copy the whole link, including everything after the #, and try again.</p></section>`}
 async function load(){let tok=null;const m=/(?:^|[#&])p=([A-Za-z0-9]{20,100})/.exec(location.hash);
   if(m){tok=m[1];try{localStorage.setItem('mm-tok',tok)}catch(e){}history.replaceState(null,'',location.pathname+location.search)}
@@ -1908,9 +1943,10 @@ async function load(){let tok=null;const m=/(?:^|[#&])p=([A-Za-z0-9]{20,100})/.e
   BUNDLE=res.content;LO=BUNDLE.lore;GU=BUNDLE.guests||[];RG=BUNDLE.regions;RG.regions.forEach(r=>{if(r.map)r.map=r.map.replace(/^maps\//,'')});W={entities:{},sections:{},anchors:{},relationships:[],rulings:[],questions:[],documents:{},tags:{}};Q={quests:{},groups:{},connections:[]};TL=[];T={figures:[],routes:{}};
   if(PCN[res.pc]){if(!sessionStorage.getItem('mm-landed')){curPC=res.pc;try{localStorage.setItem('mm-pc',curPC);sessionStorage.setItem('mm-landed','1')}catch(e){}}}
   window.ME=res.pc;
+  if(res.pc==='guest'){document.body.classList.add('visitor');if(!sessionStorage.getItem('mm-landed')){try{sessionStorage.setItem('mm-landed','1')}catch(e){}history.replaceState(null,'','#welcome')}}
   if(!PCN[res.pc]&&GU.some(g=>g.id===res.pc)&&!sessionStorage.getItem('mm-landed')){try{sessionStorage.setItem('mm-landed','1')}catch(e){}history.replaceState(null,'','#guest-'+res.pc)}
   $('#pcs').innerHTML=PCS.map(([p,n])=>`<a class="pc${p===res.pc?' me':''}" href="#hero-${p}" title="${n}${p===res.pc?' (you)':''}" data-p="${p}">${n[0]}</a>`).join('');$('#gnav').innerHTML=guestNav();
-  route()}
+  route();TRK.start(tok)}
 function route(){if(/(?:^#|&)p=/.test(location.hash)){load();return}let h=decodeURIComponent(location.hash.slice(1))||'hero-'+curPC;if(!BUNDLE)return;if(/^(d-|s-|q-|quests|tl-|th-|search|hero-proto|plots-proto|tartarus|p=)/.test(h)&&h!=='quests')h='hero-'+curPC;let v='hero',html,after;
   if(h==='hero-proto'){html=viewHeroProto();after=viewHeroProtoAfter}
   else if(h.startsWith('hero-')){const pc=PCN[h.slice(5)]?h.slice(5):'esme';if(VIEW==='party'){curPC=pc;try{localStorage.setItem('mm-pc',pc)}catch(e){}html=viewHeroStory(pc);after=()=>afterHeroStory(pc)}else{html=viewHero(pc);after=wireSeg}}
@@ -1924,6 +1960,7 @@ function route(){if(/(?:^#|&)p=/.test(location.hash)){load();return}let h=decode
   else if(h==='quests-proto'){v='quests';html=viewQuestsProto();after=()=>{document.body.classList.add('plotsview')}}
   else if(h.startsWith('tl-')){v='plots';html=viewTimeline(h.slice(3));after=afterTimeline}
   else if(h.startsWith('th-')){v='plots';html=viewThread(h.slice(3))}
+  else if(h==='welcome'){v='hero';html='<div id="wel"><p class="muted">Loading…</p></div>';after=afterWelcome}
   else if(h.startsWith('guest-')){v='hero';const id=h.slice(6);html='<div id="hstory"><p class="muted">Loading…</p></div>';after=()=>afterGuest(id)}
   else if(h==='quests'||h.startsWith('journal')){v='quests';const sel=h.slice(8);html=viewJournal();after=()=>afterJournal(sel)}
   else if(h.startsWith('quests')){v='quests';html=viewQuests(h.slice(7))}
